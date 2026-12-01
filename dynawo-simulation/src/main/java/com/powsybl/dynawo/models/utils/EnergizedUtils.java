@@ -18,6 +18,16 @@ public final class EnergizedUtils {
     private EnergizedUtils() {
     }
 
+    public static boolean isEnergizedAndInMainConnectedComponentIdentifiable(Identifiable<?> equipment) {
+        return switch (equipment) {
+            case Injection<?> inj -> isEnergizedAndInMainConnectedComponent(inj);
+            case Branch<?> br -> isEnergizedAndInMainConnectedComponent(br);
+            case HvdcLine l -> isEnergizedAndInMainConnectedComponent(l);
+            case Bus bus -> isEnergizedAndInMainConnectedComponent(bus);
+            default -> throw new UnsupportedOperationException("Unsupported identifiable : " + equipment.getType());
+        };
+    }
+
     public static boolean isEnergizedAndInMainConnectedComponent(Injection<?> equipment) {
         return isEnergizedAndInMainConnectedComponent(equipment.getTerminal());
     }

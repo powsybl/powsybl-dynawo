@@ -18,7 +18,7 @@ import java.util.List;
  * @author Mathieu BAGUE {@literal <mathieu.bague at rte-france.com>}
  * @author Laurent Issertial {@literal <laurent.issertial at rte-france.com>}
  */
-public class EventInjectionDisconnection extends AbstractDynamicLibEventDisconnection {
+public class EventInjectionDisconnection extends AbstractDynamicLibEventDisconnection implements SeriesEvent {
 
     protected EventInjectionDisconnection(String eventId, Injection<?> equipment, EventModelInfo eventModelInfo, double startTime, boolean disconnect) {
         super(eventId, equipment, eventModelInfo, startTime, disconnect);
@@ -31,5 +31,10 @@ public class EventInjectionDisconnection extends AbstractDynamicLibEventDisconne
     @Override
     public void createMacroConnections(MacroConnectionsAdder adder) {
         adder.createMacroConnections(this, getEquipment(), InjectionModel.class, this::getVarConnectionsWith);
+    }
+
+    @Override
+    public boolean isDisconnect() {
+        return disconnect;
     }
 }

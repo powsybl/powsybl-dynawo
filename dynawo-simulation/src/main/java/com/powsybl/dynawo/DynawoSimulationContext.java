@@ -6,20 +6,29 @@
  */
 package com.powsybl.dynawo;
 
+import com.powsybl.commons.report.ReportNode;
 import com.powsybl.dynamicsimulation.DynamicSimulationParameters;
 import com.powsybl.dynamicsimulation.OutputVariable;
+import com.powsybl.dynawo.builders.BuilderReports;
 import com.powsybl.dynawo.commons.DynawoVersion;
 import com.powsybl.dynawo.models.BlackBoxModel;
 import com.powsybl.dynawo.models.events.ContextDependentEvent;
+import com.powsybl.dynawo.models.events.SeriesEvent;
+import com.powsybl.dynawo.models.utils.EnergizedUtils;
 import com.powsybl.dynawo.outputvariables.DynawoOutputVariable;
 import com.powsybl.dynawo.parameters.ParametersSet;
 import com.powsybl.dynawo.xml.DynawoData;
+import com.powsybl.iidm.network.Identifiable;
 import com.powsybl.iidm.network.Network;
 
+import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 /**
@@ -86,15 +95,52 @@ public class DynawoSimulationContext {
         @Override
         protected void setupData() {
             super.setupData();
-            eventModels = Objects.requireNonNull(eventModels).stream()
+            Predicate<BlackBoxModel> seriesEventPredicate = checkSeriesEvents(eventModels, reportNode);
+            eventModels = eventModels.stream()
                     .filter(distinctByDynamicId(reportNode)
-                            .and(supportedVersion(dynawoVersion, reportNode)))
+                            .and(supportedVersion(dynawoVersion, reportNode))
+                            .and(seriesEventPredicate))
                     .toList();
             // Late init on ContextDependentEvents
             eventModels.stream()
                     .filter(ContextDependentEvent.class::isInstance)
                     .map(ContextDependentEvent.class::cast)
                     .forEach(e -> e.setEquipmentModelType(blackBoxModelSupplier.hasDynamicModel(e.getEquipment())));
+        }
+
+        private static Predicate<BlackBoxModel> checkSeriesEvents(List<BlackBoxModel> eventModels, ReportNode reportNode) {
+            ReportNode eventCheckReportNode = DynawoSimulationReports.createSeriesEventCheckReportNode(reportNode);
+            Set<String> errorEventIds = new HashSet<>();
+            Map<Identifiable<?>, List<SeriesEvent>> eventsByEquipment = eventModels.stream()
+                    .filter(SeriesEvent.class::isInstance)
+                    .map(SeriesEvent.class::cast)
+                    .collect(Collectors.groupingBy(SeriesEvent::getEquipment,
+                            Collectors.collectingAndThen(Collectors.toList(), events -> events.stream()
+                                    .sorted(Comparator.comparingDouble(SeriesEvent::getStartTime))
+                                    .toList())));
+
+            for (List<SeriesEvent> equipmentEvents : eventsByEquipment.values()) {
+                SeriesEvent firstEvent = equipmentEvents.getFirst();
+                if (firstEvent.isDisconnect() == EnergizedUtils.isEnergizedAndInMainConnectedComponentIdentifiable(firstEvent.getEquipment())) {
+                    //TODO refactor
+                    BuilderReports.reportNotEnergized(eventCheckReportNode, "staticId", firstEvent.getEquipmentId());
+                    errorEventIds.addAll(equipmentEvents.stream().map(SeriesEvent::getDynamicModelId).toList());
+                    break;
+                }
+                for (int i = 1; i < equipmentEvents.size(); i++) {
+                    SeriesEvent previousEvent = equipmentEvents.get(i - 1);
+                    SeriesEvent currentEvent = equipmentEvents.get(i);
+                    if (previousEvent.isDisconnect() == currentEvent.isDisconnect()) {
+                        DynawoSimulationReports.reportInconsistentSeriesEvents(reportNode, currentEvent.getEquipmentId(),
+                                previousEvent.getStartTime(), currentEvent.getStartTime());
+                        for (int j = i; j < equipmentEvents.size(); j++)  {
+                            errorEventIds.add(equipmentEvents.get(j).getDynamicModelId());
+                        }
+                        break;
+                    }
+                }
+            }
+            return bbm -> errorEventIds.contains(bbm.getDynamicModelId());
         }
 
         @Override

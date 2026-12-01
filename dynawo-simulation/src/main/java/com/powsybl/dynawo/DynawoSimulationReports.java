@@ -47,6 +47,23 @@ public final class DynawoSimulationReports {
                 .add();
     }
 
+    public static ReportNode createSeriesEventCheckReportNode(ReportNode reportNode) {
+        return reportNode.newReportNode()
+                .withMessageTemplate("dynawo.dynasim.seriesEventCheck")
+                .add();
+    }
+
+    public static void reportInconsistentSeriesEvents(ReportNode reportNode, String equipmentId,
+                                                      double previousTime, double currentTime) {
+        reportNode.newReportNode()
+                .withMessageTemplate("dynawo.dynasim.inconsistentSeriesEvents")
+                .withUntypedValue("equipmentId", equipmentId)
+                .withUntypedValue("previousTime", previousTime)
+                .withUntypedValue("currentTime", currentTime)
+                .withSeverity(TypedValue.WARN_SEVERITY)
+                .add();
+    }
+
     public static void reportModelResolverNotFound(ReportNode reportNode, String resolverName) {
         reportNode.newReportNode()
                 .withMessageTemplate("dynawo.dynasim.modelResolverNotFound")

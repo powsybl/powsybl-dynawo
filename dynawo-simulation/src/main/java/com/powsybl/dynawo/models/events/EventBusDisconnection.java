@@ -28,7 +28,7 @@ import static com.powsybl.dynawo.parameters.ParameterType.DOUBLE;
 /**
  * @author Laurent Issertial {@literal <laurent.issertial at rte-france.com>}
  */
-public class EventBusDisconnection extends AbstractEvent implements ContextDependentEvent {
+public class EventBusDisconnection extends AbstractEvent implements ContextDependentEvent, SeriesEvent {
 
     private final boolean disconnect;
     private boolean hasDefaultModel;
@@ -69,6 +69,11 @@ public class EventBusDisconnection extends AbstractEvent implements ContextDepen
     protected void createEventSpecificParameters(ParametersSet paramSet) {
         paramSet.addParameter("event_tEvent", DOUBLE, Double.toString(getStartTime()));
         paramSet.addParameter("event_open", BOOL, Boolean.toString(disconnect));
+    }
+
+    @Override
+    public boolean isDisconnect() {
+        return disconnect;
     }
 
     @Override

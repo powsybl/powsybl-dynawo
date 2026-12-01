@@ -22,7 +22,7 @@ import static com.powsybl.dynawo.parameters.ParameterType.DOUBLE;
 /**
  * @author Laurent Issertial {@literal <laurent.issertial at rte-france.com>}
  */
-public class EventSwitchOpen extends AbstractEvent {
+public class EventSwitchOpen extends AbstractEvent implements SeriesEvent {
 
     private final boolean open;
 
@@ -44,5 +44,10 @@ public class EventSwitchOpen extends AbstractEvent {
     protected void createEventSpecificParameters(ParametersSet paramSet) {
         paramSet.addParameter("event_tEvent", DOUBLE, Double.toString(getStartTime()));
         paramSet.addParameter("event_open", BOOL, Boolean.toString(open));
+    }
+
+    @Override
+    public boolean isDisconnect() {
+        return open;
     }
 }
