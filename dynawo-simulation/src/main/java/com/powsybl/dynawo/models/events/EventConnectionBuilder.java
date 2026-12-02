@@ -39,7 +39,7 @@ public class EventConnectionBuilder extends AbstractEventConnectionDisconnection
     }
 
     EventConnectionBuilder(Network network, ReportNode reportNode) {
-        super(network, "Connectable equipment", reportNode);
+        super(network, "Connectable equipment", "connectOnly", false, reportNode);
     }
 
     public EventConnectionBuilder connectOnly(TwoSides side) {
@@ -50,16 +50,6 @@ public class EventConnectionBuilder extends AbstractEventConnectionDisconnection
     @Override
     protected EventModelInfo getEventModelInfo() {
         return MODEL_INFO;
-    }
-
-    @Override
-    protected String getSideFieldName() {
-        return "connectOnly";
-    }
-
-    @Override
-    protected boolean isDisconnect() {
-        return false;
     }
 
     @Override

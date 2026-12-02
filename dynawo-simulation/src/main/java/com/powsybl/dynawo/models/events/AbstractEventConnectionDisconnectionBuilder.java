@@ -26,16 +26,27 @@ public abstract class AbstractEventConnectionDisconnectionBuilder<R extends Abst
         NONE
     }
 
+    private final String sideFieldName;
+    private final boolean disconnect;
+
     protected ConnectionType type = ConnectionType.NONE;
     protected TwoSides side = null;
 
-    protected AbstractEventConnectionDisconnectionBuilder(Network network, String equipmentDescription, ReportNode reportNode) {
+    protected AbstractEventConnectionDisconnectionBuilder(Network network, String equipmentDescription, String sideFieldName, boolean disconnect, ReportNode reportNode) {
         super(network, equipmentDescription, reportNode);
+        this.sideFieldName = sideFieldName;
+        this.disconnect = disconnect;
     }
 
     protected abstract EventModelInfo getEventModelInfo();
 
-    protected abstract String getSideFieldName();
+    private String getSideFieldName() {
+        return sideFieldName;
+    }
+
+    private boolean isDisconnect() {
+        return disconnect;
+    }
 
     protected void setType(IdentifiableType type) {
         this.type = switch (type) {
@@ -56,8 +67,6 @@ public abstract class AbstractEventConnectionDisconnectionBuilder<R extends Abst
     protected String getModelName() {
         return getEventModelInfo().name();
     }
-
-    protected abstract boolean isDisconnect();
 
     @Override
     protected void checkData() {
