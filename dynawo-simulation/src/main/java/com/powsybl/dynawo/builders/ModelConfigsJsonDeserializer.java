@@ -48,12 +48,12 @@ public class ModelConfigsJsonDeserializer extends StdDeserializer<Map<String, Mo
         while (parser.nextToken() != JsonToken.END_OBJECT) {
             String category = parser.currentName();
             parser.nextToken();
-            configMap.put(category, parseModelConfigs(parser));
+            configMap.put(category, parseModelConfigs(category, parser));
         }
         return configMap;
     }
 
-    private static ModelConfigs parseModelConfigs(JsonParser parser) {
+    private static ModelConfigs parseModelConfigs(String category, JsonParser parser) {
         var parsingContext = new Object() {
             final SortedMap<String, ModelConfig> libs = new TreeMap<>();
         };
@@ -64,7 +64,7 @@ public class ModelConfigsJsonDeserializer extends StdDeserializer<Map<String, Mo
             }
             return false;
         });
-        return new ModelConfigs(parsingContext.libs);
+        return new ModelConfigs(category, parsingContext.libs);
     }
 
     private static ModelConfig createModelConfig(JsonParser parser) {

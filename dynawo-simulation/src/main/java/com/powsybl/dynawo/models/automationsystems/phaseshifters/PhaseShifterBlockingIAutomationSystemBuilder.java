@@ -28,12 +28,8 @@ public class PhaseShifterBlockingIAutomationSystemBuilder extends AbstractAutoma
     }
 
     public static PhaseShifterBlockingIAutomationSystemBuilder of(Network network, String modelName, ReportNode reportNode) {
-        ModelConfig modelConfig = MODEL_CONFIGS.getModelConfig(modelName);
-        if (modelConfig == null) {
-            BuilderReports.reportModelNotFound(reportNode, CATEGORY, modelName);
-            return null;
-        }
-        return new PhaseShifterBlockingIAutomationSystemBuilder(network, modelConfig, reportNode);
+        ModelConfig modelConfig = MODEL_CONFIGS.getModelConfig(modelName, reportNode);
+        return modelConfig != null ? new PhaseShifterBlockingIAutomationSystemBuilder(network, modelConfig, reportNode) : null;
     }
 
     public static Collection<ModelInfo> getSupportedModelInfos() {

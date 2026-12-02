@@ -118,11 +118,11 @@ class ModelConfigLoaderTest {
     @Test
     void mergeModelConfigs() {
         ModelConfig defaultModel = new ModelConfig("AA");
-        ModelConfigs modelConfigs1 = new ModelConfigs(new TreeMap<>(Map.of(defaultModel.name(), defaultModel)));
+        ModelConfigs modelConfigs1 = new ModelConfigs("CAT_1", new TreeMap<>(Map.of(defaultModel.name(), defaultModel)));
 
         ModelConfig mc1 = new ModelConfig("BB");
         ModelConfig mc2 = new ModelConfig("CC");
-        ModelConfigs modelConfigs2 = new ModelConfigs(new TreeMap<>(Map.of(mc1.name(), mc1, mc2.name(), mc2)));
+        ModelConfigs modelConfigs2 = new ModelConfigs("CAT_2", new TreeMap<>(Map.of(mc1.name(), mc1, mc2.name(), mc2)));
 
         modelConfigs1.addModelConfigs(modelConfigs2);
         assertThat(modelConfigs1.getModelInfos()).containsExactly(
@@ -130,8 +130,8 @@ class ModelConfigLoaderTest {
                 new ModelConfig("BB"),
                 mc2);
 
-        ModelConfigs modelConfigs3 = new ModelConfigs(new TreeMap<>(Map.of(mc2.name(), mc2)));
-        ModelConfigs modelConfigs4 = new ModelConfigs(new TreeMap<>(Map.of(defaultModel.name(), defaultModel)));
+        ModelConfigs modelConfigs3 = new ModelConfigs("CAT_3", new TreeMap<>(Map.of(mc2.name(), mc2)));
+        ModelConfigs modelConfigs4 = new ModelConfigs("CAT_4", new TreeMap<>(Map.of(defaultModel.name(), defaultModel)));
         modelConfigs3.addModelConfigs(modelConfigs4);
         assertThat(modelConfigs3.getModelInfos()).containsExactly(
                 defaultModel,
