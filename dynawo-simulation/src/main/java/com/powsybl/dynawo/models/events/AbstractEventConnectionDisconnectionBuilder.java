@@ -60,6 +60,34 @@ public abstract class AbstractEventConnectionDisconnectionBuilder<R extends Abst
     protected abstract boolean isDisconnect();
 
     @Override
+    protected void checkData() {
+        super.checkData();
+        if (builderEquipment.hasEquipment()) {
+            setType(builderEquipment.getEquipment().getType());
+            switch (type) {
+                case BUS -> {
+                    Bus bus = (Bus) builderEquipment.getEquipment();
+                    if (side != null) {
+                        BuilderReports.reportFieldSetWithWrongEquipment(reportNode, getSideFieldName(), bus.getType(), bus.getId());
+                        isInstantiable = false;
+                    }
+                }
+                case INJECTION -> {
+                    Injection<?> injection = (Injection<?>) builderEquipment.getEquipment();
+                    if (side != null) {
+                        BuilderReports.reportFieldSetWithWrongEquipment(reportNode, getSideFieldName(), injection.getType(), injection.getId());
+                        isInstantiable = false;
+                    }
+                }
+                case NONE -> {
+                    BuilderReports.reportStaticIdUnknown(reportNode, STATIC_ID_FIELD_NAME, builderEquipment.getStaticId(), getModelName());
+                    isInstantiable = false;
+                }
+            }
+        }
+    }
+
+    @Override
     public AbstractEvent build() {
         if (isInstantiable()) {
             return switch (type) {
