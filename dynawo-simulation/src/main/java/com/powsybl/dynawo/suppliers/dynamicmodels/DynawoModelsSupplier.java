@@ -65,8 +65,7 @@ public class DynawoModelsSupplier implements DynamicModelsSupplier {
     @Override
     public List<DynamicModel> get(Network network, ReportNode reportNode) {
         ReportNode supplierReportNode = createDynawoModelSupplierReportNode(reportNode);
-        Stream<DynamicModelConfig> alternativeModels = resolveAlternativeModelsStream(network, supplierReportNode);
-        return Stream.concat(dynamicModelConfigs.dynamicModelConfigList().stream(), alternativeModels)
+        return Stream.concat(dynamicModelConfigs.dynamicModelConfigList().stream(), resolveAlternativeModelsStream(network, supplierReportNode))
                 .map(dynamicModelConfig -> buildDynamicModel(dynamicModelConfig, network, supplierReportNode))
                 .filter(Objects::nonNull)
                 .toList();
