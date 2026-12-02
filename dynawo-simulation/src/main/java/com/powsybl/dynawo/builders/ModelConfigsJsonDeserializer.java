@@ -57,15 +57,13 @@ public class ModelConfigsJsonDeserializer extends StdDeserializer<Map<String, Mo
         var parsingContext = new Object() {
             final SortedMap<String, ModelConfig> libs = new TreeMap<>();
         };
-        JsonUtil.parseObject(parser, name ->
-            switch (name) {
-                case "libs" -> {
-                    JsonUtil.parseObjectArray(parser, mc -> parsingContext.libs.put(mc.name(), mc), ModelConfigsJsonDeserializer::createModelConfig);
-                    yield true;
-                }
-                default -> false;
+        JsonUtil.parseObject(parser, name -> {
+            if ("libs".equals(name)) {
+                JsonUtil.parseObjectArray(parser, mc -> parsingContext.libs.put(mc.name(), mc), ModelConfigsJsonDeserializer::createModelConfig);
+                return true;
             }
-        );
+            return false;
+        });
         return new ModelConfigs(parsingContext.libs);
     }
 
