@@ -33,7 +33,7 @@ class ContingencyEventModelsTest {
     void test() {
         Network network = EurostagTutorialExample1Factory.createWithLFResults();
         BlackBoxModelSupplier bbmSupplier = BlackBoxModelSupplier.createFrom(List.of(
-                BaseGeneratorBuilder.of(network, "GeneratorFictitious")
+                BaseGeneratorBuilder.of(network, "GeneratorAlphaBeta")
                         .staticId("GEN")
                         .parameterSetId("gen")
                         .build()));

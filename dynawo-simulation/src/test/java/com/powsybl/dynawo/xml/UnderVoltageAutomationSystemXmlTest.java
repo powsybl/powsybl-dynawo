@@ -56,7 +56,7 @@ class UnderVoltageAutomationSystemXmlTest extends AbstractDynamicModelXmlTest {
 
     @Override
     protected void addDynamicModels() {
-        dynamicModels.add(BaseGeneratorBuilder.of(network, "GeneratorFictitious", reportNode)
+        dynamicModels.add(BaseGeneratorBuilder.of(network, "GeneratorAlphaBeta", reportNode)
                 .staticId("GEN")
                 .parameterSetId("gen")
                 .build());

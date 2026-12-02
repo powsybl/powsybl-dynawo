@@ -162,7 +162,7 @@ class DynawoModelsSupplierTest {
     void testAlternativeModelNotFound() {
         Network network = EurostagTutorialExample1Factory.createWithLFResults();
         List<AlternativeModelConfig> genConfig = List.of(
-                new AlternativeModelConfig("GeneratorFictitious", "GF_"),
+                new AlternativeModelConfig("GeneratorAlphaBeta", "GF_"),
                 new AlternativeModelConfig("GeneratorPVFixed", "GPVF_")
         );
         DynamicAlternativeModelsConfig altModelGen = new DynamicAlternativeModelsConfig(

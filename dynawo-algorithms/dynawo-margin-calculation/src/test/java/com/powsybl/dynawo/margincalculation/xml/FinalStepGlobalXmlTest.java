@@ -39,7 +39,7 @@ class FinalStepGlobalXmlTest extends AbstractDynamicModelXmlTest {
     @Override
     protected void addDynamicModels() {
         dynamicModels.add(
-                BaseGeneratorBuilder.of(network, "GeneratorFictitious")
+                BaseGeneratorBuilder.of(network, "GeneratorAlphaBeta")
                         .staticId("GEN")
                         .parameterSetId("gen")
                         .build());

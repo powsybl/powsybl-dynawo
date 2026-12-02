@@ -58,7 +58,7 @@ class DisconnectInjectionEventXmlTest extends AbstractDynamicModelXmlTest {
 
     @Override
     protected void addDynamicModels() {
-        dynamicModels.add(BaseGeneratorBuilder.of(network, "GeneratorFictitious")
+        dynamicModels.add(BaseGeneratorBuilder.of(network, "GeneratorAlphaBeta")
                 .staticId("GEN")
                 .build());
         dynamicModels.add(InertialGridBuilder.of(network, "InertialGrid")

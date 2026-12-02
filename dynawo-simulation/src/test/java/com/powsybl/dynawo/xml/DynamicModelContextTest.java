@@ -96,7 +96,7 @@ class DynamicModelContextTest {
                 .build();
         dynamicModels.add(bbm);
         Generator gen = network.getGenerator("GEN");
-        dynamicModels.add(BaseGeneratorBuilder.of(network, "GeneratorFictitious")
+        dynamicModels.add(BaseGeneratorBuilder.of(network, "GeneratorAlphaBeta")
                 .equipment(gen)
                 .build());
         dynamicModels.add(TapChangerAutomationSystemBuilder.of(network, "TapChangerAutomationSystem")

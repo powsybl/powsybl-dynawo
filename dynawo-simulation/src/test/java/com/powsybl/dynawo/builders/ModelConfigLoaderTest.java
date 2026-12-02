@@ -117,25 +117,20 @@ class ModelConfigLoaderTest {
 
     @Test
     void mergeModelConfigs() {
-        ModelConfig defaultModel = new ModelConfig("AA");
-        ModelConfigs modelConfigs1 = new ModelConfigs("CAT_1", new TreeMap<>(Map.of(defaultModel.name(), defaultModel)));
+        ModelConfig modelConfigA = new ModelConfig("AA");
+        ModelConfigs modelConfigs1 = new ModelConfigs("CAT_1", new TreeMap<>(Map.of(modelConfigA.name(), modelConfigA)));
 
-        ModelConfig mc1 = new ModelConfig("BB");
-        ModelConfig mc2 = new ModelConfig("CC");
-        ModelConfigs modelConfigs2 = new ModelConfigs("CAT_2", new TreeMap<>(Map.of(mc1.name(), mc1, mc2.name(), mc2)));
+        ModelConfig modelConfigB = new ModelConfig("BB");
+        ModelConfig modelConfigC = new ModelConfig("CC");
+        ModelConfigs modelConfigs2 = new ModelConfigs("CAT_2", new TreeMap<>(Map.of(modelConfigB.name(), modelConfigB, modelConfigC.name(), modelConfigC)));
 
         modelConfigs1.addModelConfigs(modelConfigs2);
-        assertThat(modelConfigs1.getModelInfos()).containsExactly(
-                defaultModel,
-                new ModelConfig("BB"),
-                mc2);
+        assertThat(modelConfigs1.getModelInfos()).containsExactly(modelConfigA, modelConfigB, modelConfigC);
 
-        ModelConfigs modelConfigs3 = new ModelConfigs("CAT_3", new TreeMap<>(Map.of(mc2.name(), mc2)));
-        ModelConfigs modelConfigs4 = new ModelConfigs("CAT_4", new TreeMap<>(Map.of(defaultModel.name(), defaultModel)));
+        ModelConfigs modelConfigs3 = new ModelConfigs("CAT_3", new TreeMap<>(Map.of(modelConfigC.name(), modelConfigC)));
+        ModelConfigs modelConfigs4 = new ModelConfigs("CAT_4", new TreeMap<>(Map.of(modelConfigA.name(), modelConfigA)));
         modelConfigs3.addModelConfigs(modelConfigs4);
-        assertThat(modelConfigs3.getModelInfos()).containsExactly(
-                defaultModel,
-                mc2);
+        assertThat(modelConfigs3.getModelInfos()).containsExactly(modelConfigA, modelConfigC);
     }
 
     @Test
