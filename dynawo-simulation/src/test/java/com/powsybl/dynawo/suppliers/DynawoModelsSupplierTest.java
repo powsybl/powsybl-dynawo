@@ -307,7 +307,7 @@ class DynawoModelsSupplierTest {
                 .build();
     }
 
-     private void assertReport(String expectedReport, ReportNode reportNode) throws IOException {
+    private void assertReport(String expectedReport, ReportNode reportNode) throws IOException {
         StringWriter sw = new StringWriter();
         reportNode.print(sw);
         assertEquals(expectedReport, TestUtil.normalizeLineSeparator(sw.toString()));
