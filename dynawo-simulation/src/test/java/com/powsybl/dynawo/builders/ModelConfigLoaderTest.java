@@ -163,4 +163,30 @@ class ModelConfigLoaderTest {
                 .hasMessage("Additional dynamic models configuration file not found");
 
     }
+
+    @Test
+    void readError() {
+        String wrongJson = """
+                {
+                    "miscGenerators": {
+                        "errField": "test"
+                        "libs": [
+                            {
+                              "lib": "WT4AWeccCurrentSource",
+                              "doc": "WT4A Wecc generator"
+                                                          }
+                        ]
+                    }
+                }""";
+        ObjectMapper objectMapper = new ObjectMapper();
+        SimpleModule module = new SimpleModule();
+        module.addDeserializer(Map.class, new ModelConfigsJsonDeserializer());
+        objectMapper.registerModule(module);
+        TypeReference<Map<String, ModelConfigs>> typeReference = new TypeReference<>() {
+        };
+
+        assertThatThrownBy(() -> objectMapper.readValue(wrongJson, typeReference))
+                .isInstanceOf(PowsyblException.class)
+                .hasMessage("Unexpected field errField");
+    }
 }
