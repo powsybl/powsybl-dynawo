@@ -21,6 +21,7 @@ public abstract class AbstractHvdcBuilder<R extends AbstractEquipmentModelBuilde
     protected static final TwoSides DEFAULT_DANGLING_SIDE = TwoSides.TWO;
 
     protected TwoSides danglingSide;
+    protected Boolean inverted;
     protected final HvdcVarNameHandler varNameHandler;
 
     protected AbstractHvdcBuilder(Network network, ModelConfig modelConfig, IdentifiableType identifiableType,
@@ -37,6 +38,11 @@ public abstract class AbstractHvdcBuilder<R extends AbstractEquipmentModelBuilde
 
     public R dangling(TwoSides danglingSide) {
         this.danglingSide = danglingSide;
+        return self();
+    }
+
+    public R inverted(Boolean inverted) {
+        this.inverted = inverted;
         return self();
     }
 
@@ -62,9 +68,9 @@ public abstract class AbstractHvdcBuilder<R extends AbstractEquipmentModelBuilde
     public BaseHvdc build() {
         if (isInstantiable()) {
             if (modelConfig.isDangling()) {
-                return new HvdcDangling(getEquipment(), parameterSetId, modelConfig, varNameHandler, danglingSide);
+                return new HvdcDangling(getEquipment(), parameterSetId, modelConfig, varNameHandler, danglingSide, inverted);
             } else {
-                return new BaseHvdc(getEquipment(), parameterSetId, modelConfig, varNameHandler);
+                return new BaseHvdc(getEquipment(), parameterSetId, modelConfig, varNameHandler, inverted);
             }
         }
         return null;

@@ -50,10 +50,12 @@ public class BaseHvdc extends AbstractEquipmentBlackBoxModel<HvdcLine> implement
     protected final boolean isInverted;
     private final HvdcVarNameHandler varNameHandler;
 
-    protected BaseHvdc(HvdcLine hvdc, String parameterSetId, ModelConfig modelConfig, HvdcVarNameHandler varNameHandler) {
+    protected BaseHvdc(HvdcLine hvdc, String parameterSetId, ModelConfig modelConfig, HvdcVarNameHandler varNameHandler,
+                       Boolean inverted) {
         super(hvdc, parameterSetId, modelConfig);
         this.varNameHandler = varNameHandler;
-        this.isInverted = HvdcLine.ConvertersMode.SIDE_1_INVERTER_SIDE_2_RECTIFIER == equipment.getConvertersMode();
+        this.isInverted = inverted != null ? inverted
+                : HvdcLine.ConvertersMode.SIDE_1_INVERTER_SIDE_2_RECTIFIER == equipment.getConvertersMode();
     }
 
     @Override
