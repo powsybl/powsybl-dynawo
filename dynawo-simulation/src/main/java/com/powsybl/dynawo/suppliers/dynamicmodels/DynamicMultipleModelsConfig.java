@@ -14,13 +14,13 @@ import java.util.Objects;
 /**
  * Dynamic multiple models configuration deserialized by {@link DynamicModelConfigsJsonDeserializer}
  * used to configure dynamic model builder in {@link DynawoModelsSupplier}
- * @param modelResolverName name of the {@link MultipleModelResolver} used to resolve equipment identifiers
+ * @param modelResolverName name of the {@link MultipleModelsResolver} used to resolve equipment identifiers
  * @param identifiableType type of the equipment for which the dynamic model is configured
  * @author Laurent Issertial {@literal <laurent.issertial at rte-france.com>}
  */
-public record DynamicMultipleModel(String modelResolverName, IdentifiableType identifiableType) {
+public record DynamicMultipleModelsConfig(String modelResolverName, IdentifiableType identifiableType) {
 
-    public DynamicMultipleModel(String modelResolverName, IdentifiableType identifiableType) {
+    public DynamicMultipleModelsConfig(String modelResolverName, IdentifiableType identifiableType) {
         this.modelResolverName = Objects.requireNonNull(modelResolverName);
         this.identifiableType = Objects.requireNonNull(identifiableType);
     }

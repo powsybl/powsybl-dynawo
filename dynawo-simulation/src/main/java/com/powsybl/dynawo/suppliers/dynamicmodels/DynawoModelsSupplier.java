@@ -26,6 +26,7 @@ import java.io.InputStream;
 import java.lang.reflect.InvocationTargetException;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -73,7 +74,7 @@ public class DynawoModelsSupplier implements DynamicModelsSupplier {
                 .toList();
 
         if (dynamicModelConfigs.hasMultipleModels()) {
-            Stream<DynamicModel> multiModelStream = getMultipleModelsStream(network, models, reportNode)
+            Stream<DynamicModel> multiModelStream = resolveMultipleModelsStream(network, models, supplierReportNode)
                     .map(dynamicModelConfig -> buildDynamicModel(dynamicModelConfig, network, supplierReportNode))
                     .filter(Objects::nonNull);
             return Stream.concat(models.stream(), multiModelStream).toList();
@@ -81,7 +82,7 @@ public class DynawoModelsSupplier implements DynamicModelsSupplier {
         return models;
     }
 
-    private Stream<DynamicModelConfig> getMultipleModelsStream(Network network, List<DynamicModel> models, ReportNode reportNode) {
+    private Stream<DynamicModelConfig> resolveMultipleModelsStream(Network network, List<DynamicModel> models, ReportNode reportNode) {
         Map<IdentifiableType, Set<String>> mappedEquipmentIds = models.stream().filter(EquipmentBlackBoxModel.class::isInstance)
                 .map(dm -> ((EquipmentBlackBoxModel) dm).getEquipment())
                 .collect(Collectors.groupingBy(
@@ -89,23 +90,24 @@ public class DynawoModelsSupplier implements DynamicModelsSupplier {
                         () -> new EnumMap<>(IdentifiableType.class),
                         Collectors.mapping(Identifiable::getId, Collectors.toSet())));
         Set<String> missingResolvers = new HashSet<>();
-        return dynamicModelConfigs.dynamicMultipleModelList().stream()
+        return dynamicModelConfigs.dynamicMultipleModelsConfigList().stream()
                 .flatMap(mm -> {
-                    MultipleModelResolver resolver = resolvers.getMultipleModelResolver(mm.modelResolverName());
+                    MultipleModelsResolver resolver = resolvers.getMultipleModelResolver(mm.modelResolverName());
                     if (resolver == null) {
                         if (missingResolvers.add(mm.modelResolverName())) {
                             DynawoSimulationReports.reportModelResolverNotFound(reportNode, mm.modelResolverName());
                         }
                         return Stream.empty();
                     }
+                    Function<Identifiable<?>, DynamicModelConfig> resolveFunction = resolver.getMultipleModelsFunction(reportNode);
                     Set<String> eqIds = mappedEquipmentIds.get(mm.identifiableType());
                     if (eqIds == null) {
                         return network.getIdentifiableStream(mm.identifiableType())
-                                .map(i -> resolver.resolveMultipleModels(i, reportNode));
+                                .map(resolveFunction);
                     }
                     return network.getIdentifiableStream(mm.identifiableType())
                             .filter(eq -> !eqIds.contains(eq.getId()))
-                            .map(i -> resolver.resolveMultipleModels(i, reportNode));
+                            .map(resolveFunction);
                 });
     }
 

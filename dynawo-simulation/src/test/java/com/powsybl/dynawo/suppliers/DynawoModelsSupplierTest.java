@@ -32,6 +32,7 @@ import java.io.StringWriter;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
 import java.util.*;
+import java.util.function.Function;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
@@ -106,7 +107,7 @@ class DynawoModelsSupplierTest {
                     gen -> assertThat(gen).usingRecursiveComparison().isEqualTo(getGenConfig()));
             assertThat(configs.dynamicAlternativeModelsConfiglist()).hasSize(1).satisfiesExactly(
                     gen -> assertThat(gen).usingRecursiveComparison().isEqualTo(getAlternativeModelGenConfig()));
-            assertThat(configs.dynamicMultipleModelList()).isEmpty();
+            assertThat(configs.dynamicMultipleModelsConfigList()).isEmpty();
         }
     }
 
@@ -127,7 +128,7 @@ class DynawoModelsSupplierTest {
             DynamicModelConfigs configs = deserializer.deserialize(is);
             assertTrue(configs.dynamicModelConfigList().isEmpty());
             assertTrue(configs.dynamicAlternativeModelsConfiglist().isEmpty());
-            assertThat(configs.dynamicMultipleModelList()).hasSize(1).satisfiesExactly(
+            assertThat(configs.dynamicMultipleModelsConfigList()).hasSize(1).satisfiesExactly(
                     m -> {
                         assertEquals("TestGeographicalTags", m.modelResolverName());
                         assertEquals(IdentifiableType.GENERATOR, m.identifiableType());
@@ -222,8 +223,9 @@ class DynawoModelsSupplierTest {
     }
 
     @Test
-    void testMultipleModels() {
+    void testMultipleModels() throws IOException {
         Network network = EurostagTutorialExample1Factory.createWithMultipleConnectedComponents();
+        ReportNode reportNode = createReportNode();
         DynamicModelConfig modelConfig = new DynamicModelConfig("GeneratorPQ", "GPQ", List.of(
                 new PropertyBuilder()
                         .name("staticId")
@@ -231,9 +233,9 @@ class DynawoModelsSupplierTest {
                         .type(PropertyType.STRING)
                         .build()
         ));
-        DynamicMultipleModel mm = new DynamicMultipleModel("TestGeographicalTags", IdentifiableType.GENERATOR);
+        DynamicMultipleModelsConfig mm = new DynamicMultipleModelsConfig("TestGeographicalTags", IdentifiableType.GENERATOR);
         DynamicModelConfigs configs = new DynamicModelConfigs(List.of(modelConfig), Collections.emptyList(), List.of(mm));
-        List<DynamicModel> models = new DynawoModelsSupplier(configs).get(network);
+        List<DynamicModel> models = new DynawoModelsSupplier(configs).get(network, reportNode);
 
         DynamicModel specifiedGen = SynchronizedGeneratorBuilder.of(network, "GeneratorPQ")
                 .staticId("GEN3")
@@ -251,6 +253,19 @@ class DynawoModelsSupplierTest {
                 g -> assertThat(g).usingRecursiveComparison().isEqualTo(specifiedGen),
                 g1 -> assertThat(g1).usingRecursiveComparison().isEqualTo(gen1),
                 g2 -> assertThat(g2).usingRecursiveComparison().isEqualTo(gen2));
+
+        String expectedReport = """
+                + Supplier test
+                   + Dynawo Dynamic Models Supplier
+                      Model GeneratorPQ GEN3 instantiation OK
+                      Model GeneratorSynchronousFourWindings GEN instantiation OK
+                      Model GeneratorPV GEN2 instantiation OK
+                   + Test geographical tags
+                      Injection GEN has geographical tag: resolved to GeneratorSynchronousFourWindings
+                      Injection GEN2 has no geographical tags: resolved to GeneratorPV
+                
+                """;
+        assertReport(expectedReport, reportNode);
     }
 
     @Test
@@ -412,8 +427,8 @@ class DynawoModelsSupplierTest {
         }
     }
 
-    @AutoService(MultipleModelResolver.class)
-    public static class TestGeographicalTags implements MultipleModelResolver {
+    @AutoService(MultipleModelsResolver.class)
+    public static class TestGeographicalTags implements MultipleModelsResolver {
 
         @Override
         public String getName() {
@@ -421,25 +436,36 @@ class DynawoModelsSupplierTest {
         }
 
         @Override
-        public DynamicModelConfig resolveMultipleModels(Identifiable<?> identifiable, ReportNode reportNode) {
-            if (identifiable instanceof Injection<?> inj) {
-                if (inj.getTerminal().getVoltageLevel().getNullableSubstation().getGeographicalTags().isEmpty()) {
-                    return new DynamicModelConfig("GeneratorPV", "GPV",
-                            List.of(new PropertyBuilder()
-                                    .name("staticId")
-                                    .value(inj.getId())
-                                    .type(PropertyType.STRING)
-                                    .build()));
-                } else {
-                    return new DynamicModelConfig("GeneratorSynchronousFourWindings", "GFW",
-                            List.of(new PropertyBuilder()
-                                    .name("staticId")
-                                    .value(inj.getId())
-                                    .type(PropertyType.STRING)
-                                    .build()));
+        public Function<Identifiable<?>, DynamicModelConfig> getMultipleModelsFunction(ReportNode reportNode) {
+            ReportNode multipleModelsReportNode = reportNode.newReportNode()
+                    .withMessageTemplate("Test geographical tags")
+                    .add();
+            return identifiable -> {
+                if (identifiable instanceof Generator g) {
+                    if (g.getTerminal().getVoltageLevel().getNullableSubstation().getGeographicalTags().isEmpty()) {
+                        multipleModelsReportNode.newReportNode()
+                                .withMessageTemplate("Injection %s has no geographical tags: resolved to GeneratorPV".formatted(g.getId()))
+                                .add();
+                        return new DynamicModelConfig("GeneratorPV", "GPV",
+                                List.of(new PropertyBuilder()
+                                        .name("staticId")
+                                        .value(g.getId())
+                                        .type(PropertyType.STRING)
+                                        .build()));
+                    } else {
+                        multipleModelsReportNode.newReportNode()
+                                .withMessageTemplate("Injection %s has geographical tag: resolved to GeneratorSynchronousFourWindings".formatted(g.getId()))
+                                .add();
+                        return new DynamicModelConfig("GeneratorSynchronousFourWindings", "GFW",
+                                List.of(new PropertyBuilder()
+                                        .name("staticId")
+                                        .value(g.getId())
+                                        .type(PropertyType.STRING)
+                                        .build()));
+                    }
                 }
-            }
-            return null;
+                return null;
+            };
         }
     }
 }

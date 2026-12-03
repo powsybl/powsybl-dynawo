@@ -15,7 +15,7 @@ import java.util.List;
  */
 public record DynamicModelConfigs(List<DynamicModelConfig> dynamicModelConfigList,
                                   List<DynamicAlternativeModelsConfig> dynamicAlternativeModelsConfiglist,
-                                  List<DynamicMultipleModel> dynamicMultipleModelList) {
+                                  List<DynamicMultipleModelsConfig> dynamicMultipleModelsConfigList) {
 
     public DynamicModelConfigs(List<DynamicModelConfig> dynamicModelConfigList) {
         this(dynamicModelConfigList, Collections.emptyList(), Collections.emptyList());
@@ -31,6 +31,6 @@ public record DynamicModelConfigs(List<DynamicModelConfig> dynamicModelConfigLis
     }
 
     boolean hasMultipleModels() {
-        return !dynamicMultipleModelList.isEmpty();
+        return !dynamicMultipleModelsConfigList.isEmpty();
     }
 }

@@ -30,7 +30,7 @@ public class DynamicModelConfigsJsonDeserializer extends StdDeserializer<Dynamic
     public DynamicModelConfigs deserialize(JsonParser parser, DeserializationContext context) {
         List<DynamicModelConfig> modelConfigList = new ArrayList<>();
         List<DynamicAlternativeModelsConfig> altModelConfigList = new ArrayList<>();
-        List<DynamicMultipleModel> multipleModelList = new ArrayList<>();
+        List<DynamicMultipleModelsConfig> multipleModelList = new ArrayList<>();
         JsonUtil.parseObject(parser, name -> {
             boolean handled = true;
             switch (name) {
@@ -104,7 +104,7 @@ public class DynamicModelConfigsJsonDeserializer extends StdDeserializer<Dynamic
         return new AlternativeModelConfig(parsingContext.model, parsingContext.group);
     }
 
-    public static DynamicMultipleModel parseMultipleModel(JsonParser parser) {
+    public static DynamicMultipleModelsConfig parseMultipleModel(JsonParser parser) {
         var parsingContext = new Object() {
             String resolverName = null;
             IdentifiableType identifiableType = null;
@@ -118,6 +118,6 @@ public class DynamicModelConfigsJsonDeserializer extends StdDeserializer<Dynamic
             }
             return handled;
         });
-        return new DynamicMultipleModel(parsingContext.resolverName, parsingContext.identifiableType);
+        return new DynamicMultipleModelsConfig(parsingContext.resolverName, parsingContext.identifiableType);
     }
 }
