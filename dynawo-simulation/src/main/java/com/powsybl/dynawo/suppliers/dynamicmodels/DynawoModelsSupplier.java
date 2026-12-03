@@ -32,6 +32,7 @@ import java.util.stream.Stream;
 
 import static com.powsybl.dynawo.DynawoSimulationReports.createAlternativeModelsReportNode;
 import static com.powsybl.dynawo.DynawoSimulationReports.createDynawoModelSupplierReportNode;
+import static com.powsybl.dynawo.DynawoSimulationReports.createMultiplesModelsReportNode;
 
 /**
  * Instantiates an {@link DynamicModelConfig} list from {@link DynamicModelConfig} or JSON input
@@ -68,18 +69,41 @@ public class DynawoModelsSupplier implements DynamicModelsSupplier {
     @Override
     public List<DynamicModel> get(Network network, ReportNode reportNode) {
         ReportNode supplierReportNode = createDynawoModelSupplierReportNode(reportNode);
-        List<DynamicModel> models = Stream.concat(dynamicModelConfigs.dynamicModelConfigList().stream(), resolveAlternativeModelsStream(network, supplierReportNode))
+        ReportNode alternativeModelsReportNode = dynamicModelConfigs.hasDynamicAlternativeModels() ? createAlternativeModelsReportNode(supplierReportNode) : null;
+        ReportNode multipleModelsReportNode = dynamicModelConfigs.hasMultipleModels() ? createMultiplesModelsReportNode(supplierReportNode) : null;
+        List<DynamicModel> models = Stream.concat(dynamicModelConfigs.dynamicModelConfigList().stream(), resolveAlternativeModelsStream(network, alternativeModelsReportNode))
                 .map(dynamicModelConfig -> buildDynamicModel(dynamicModelConfig, network, supplierReportNode))
                 .filter(Objects::nonNull)
                 .toList();
 
         if (dynamicModelConfigs.hasMultipleModels()) {
-            Stream<DynamicModel> multiModelStream = resolveMultipleModelsStream(network, models, supplierReportNode)
+            Stream<DynamicModel> multiModelStream = resolveMultipleModelsStream(network, models, multipleModelsReportNode)
                     .map(dynamicModelConfig -> buildDynamicModel(dynamicModelConfig, network, supplierReportNode))
                     .filter(Objects::nonNull);
             return Stream.concat(models.stream(), multiModelStream).toList();
         }
         return models;
+    }
+
+    private Stream<DynamicModelConfig> resolveAlternativeModelsStream(Network network, ReportNode reportNode) {
+        if (dynamicModelConfigs.hasDynamicAlternativeModels()) {
+            Set<String> missingResolvers = new HashSet<>();
+            return dynamicModelConfigs.dynamicAlternativeModelsConfiglist().stream()
+                    .map(am -> {
+                        ModelResolver resolver = resolvers.getModelResolver(am.modelResolverName());
+                        if (resolver == null) {
+                            if (missingResolvers.add(am.modelResolverName())) {
+                                DynawoSimulationReports.reportModelResolverNotFound(reportNode, am.modelResolverName());
+                            }
+                            return null;
+                        }
+                        return resolver.resolveAlternativeModels(network, am.alternativeModelConfigs(), am.groupType(),
+                                am.properties(), reportNode);
+                    }
+                    )
+                    .filter(Objects::nonNull);
+        }
+        return Stream.empty();
     }
 
     private Stream<DynamicModelConfig> resolveMultipleModelsStream(Network network, List<DynamicModel> models, ReportNode reportNode) {
@@ -109,28 +133,6 @@ public class DynawoModelsSupplier implements DynamicModelsSupplier {
                             .filter(eq -> !eqIds.contains(eq.getId()))
                             .map(resolveFunction);
                 });
-    }
-
-    private Stream<DynamicModelConfig> resolveAlternativeModelsStream(Network network, ReportNode reportNode) {
-        if (dynamicModelConfigs.hasDynamicAlternativeModels()) {
-            ReportNode altReportNode = createAlternativeModelsReportNode(reportNode);
-            Set<String> missingResolvers = new HashSet<>();
-            return dynamicModelConfigs.dynamicAlternativeModelsConfiglist().stream()
-                    .map(am -> {
-                        ModelResolver resolver = resolvers.getModelResolver(am.modelResolverName());
-                        if (resolver == null) {
-                            if (missingResolvers.add(am.modelResolverName())) {
-                                DynawoSimulationReports.reportModelResolverNotFound(altReportNode, am.modelResolverName());
-                            }
-                            return null;
-                        }
-                        return resolver.resolveAlternativeModels(network, am.alternativeModelConfigs(), am.groupType(),
-                                am.properties(), altReportNode);
-                    }
-                    )
-                    .filter(Objects::nonNull);
-        }
-        return Stream.empty();
     }
 
     private static DynamicModel buildDynamicModel(DynamicModelConfig dynamicModelConfig, Network network, ReportNode reportNode) {

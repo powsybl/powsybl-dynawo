@@ -257,13 +257,13 @@ class DynawoModelsSupplierTest {
         String expectedReport = """
                 + Supplier test
                    + Dynawo Dynamic Models Supplier
+                      + Multiple models configuration resolving
+                         + Test geographical tags
+                            Injection GEN has geographical tag: resolved to GeneratorSynchronousFourWindings
+                            Injection GEN2 has no geographical tags: resolved to GeneratorPV
                       Model GeneratorPQ GEN3 instantiation OK
                       Model GeneratorSynchronousFourWindings GEN instantiation OK
                       Model GeneratorPV GEN2 instantiation OK
-                   + Test geographical tags
-                      Injection GEN has geographical tag: resolved to GeneratorSynchronousFourWindings
-                      Injection GEN2 has no geographical tags: resolved to GeneratorPV
-                
                 """;
         assertReport(expectedReport, reportNode);
     }
@@ -440,32 +440,35 @@ class DynawoModelsSupplierTest {
             ReportNode multipleModelsReportNode = reportNode.newReportNode()
                     .withMessageTemplate("Test geographical tags")
                     .add();
-            return identifiable -> {
-                if (identifiable instanceof Generator g) {
-                    if (g.getTerminal().getVoltageLevel().getNullableSubstation().getGeographicalTags().isEmpty()) {
-                        multipleModelsReportNode.newReportNode()
-                                .withMessageTemplate("Injection %s has no geographical tags: resolved to GeneratorPV".formatted(g.getId()))
-                                .add();
-                        return new DynamicModelConfig("GeneratorPV", "GPV",
-                                List.of(new PropertyBuilder()
-                                        .name("staticId")
-                                        .value(g.getId())
-                                        .type(PropertyType.STRING)
-                                        .build()));
-                    } else {
-                        multipleModelsReportNode.newReportNode()
-                                .withMessageTemplate("Injection %s has geographical tag: resolved to GeneratorSynchronousFourWindings".formatted(g.getId()))
-                                .add();
-                        return new DynamicModelConfig("GeneratorSynchronousFourWindings", "GFW",
-                                List.of(new PropertyBuilder()
-                                        .name("staticId")
-                                        .value(g.getId())
-                                        .type(PropertyType.STRING)
-                                        .build()));
-                    }
+            return identifiable -> resolve(identifiable, multipleModelsReportNode);
+        }
+
+        private DynamicModelConfig resolve(Identifiable<?> identifiable, ReportNode reportNode) {
+            if (identifiable instanceof Generator g) {
+                if (g.getTerminal().getVoltageLevel().getNullableSubstation().getGeographicalTags().isEmpty()) {
+                    reportNode.newReportNode()
+                            .withMessageTemplate("Injection %s has no geographical tags: resolved to GeneratorPV".formatted(g.getId()))
+                            .add();
+                    return new DynamicModelConfig("GeneratorPV", "GPV",
+                            List.of(new PropertyBuilder()
+                                    .name("staticId")
+                                    .value(g.getId())
+                                    .type(PropertyType.STRING)
+                                    .build()));
+                } else {
+                    reportNode.newReportNode()
+                            .withMessageTemplate("Injection %s has geographical tag: resolved to GeneratorSynchronousFourWindings".formatted(g.getId()))
+                            .add();
+                    return new DynamicModelConfig("GeneratorSynchronousFourWindings", "GFW",
+                            List.of(new PropertyBuilder()
+                                    .name("staticId")
+                                    .value(g.getId())
+                                    .type(PropertyType.STRING)
+                                    .build()));
                 }
-                return null;
-            };
+            }
+            return null;
         }
     }
 }
+
