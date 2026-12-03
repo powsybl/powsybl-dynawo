@@ -9,9 +9,13 @@ package com.powsybl.dynawo.suppliers;
 
 import com.google.auto.service.AutoService;
 import com.powsybl.commons.PowsyblException;
+import com.powsybl.commons.report.PowsyblCoreReportResourceBundle;
 import com.powsybl.commons.report.ReportNode;
+import com.powsybl.commons.test.PowsyblTestReportResourceBundle;
+import com.powsybl.commons.test.TestUtil;
 import com.powsybl.dynamicsimulation.DynamicModel;
 import com.powsybl.dynawo.builders.ModelConfigsHandler;
+import com.powsybl.dynawo.commons.PowsyblDynawoReportResourceBundle;
 import com.powsybl.dynawo.models.TransformerSide;
 import com.powsybl.dynawo.models.automationsystems.TapChangerAutomationSystemBuilder;
 import com.powsybl.dynawo.models.automationsystems.TapChangerBlockingAutomationSystemBuilder;
@@ -24,6 +28,7 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.StringWriter;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
 import java.util.*;
@@ -147,10 +152,11 @@ class DynawoModelsSupplierTest {
     }
 
     @Test
-    void testAlternativeModels() {
+    void testAlternativeModels() throws IOException {
         Network network = EurostagTutorialExample1Factory.createWithLFResults();
+        ReportNode reportNode = createReportNode();
         DynamicModelConfigs configs = new DynamicModelConfigs(Collections.emptyList(), List.of(getAlternativeModelGenConfig()));
-        List<DynamicModel> models = new DynawoModelsSupplier(configs).get(network, ReportNode.NO_OP);
+        List<DynamicModel> models = new DynawoModelsSupplier(configs).get(network, reportNode);
 
         DynamicModel gen = SynchronizedGeneratorBuilder.of(network, "GeneratorPV")
                 .staticId("GEN")
@@ -158,6 +164,15 @@ class DynawoModelsSupplierTest {
                 .build();
         assertThat(models).hasSize(1).satisfiesExactly(
                 g -> assertThat(g).usingRecursiveComparison().isEqualTo(gen));
+
+        String expectedReport = """
+                + Supplier test
+                   + Dynawo Dynamic Models Supplier
+                      + Alternative models configuration resolving
+                         Controllable model GeneratorPV selected
+                      Model GeneratorPV GEN instantiation OK
+                """;
+        assertReport(expectedReport, reportNode);
     }
 
     @Test
@@ -356,6 +371,23 @@ class DynawoModelsSupplierTest {
                         .build()));
     }
 
+    private ReportNode createReportNode() {
+        return ReportNode.newRootReportNode()
+                .withStrictMode(false)
+                .withLocale(Locale.US)
+                .withResourceBundles(PowsyblCoreReportResourceBundle.BASE_NAME,
+                        PowsyblDynawoReportResourceBundle.BASE_NAME,
+                        PowsyblTestReportResourceBundle.TEST_BASE_NAME)
+                .withMessageTemplate("supplierTest")
+                .build();
+    }
+
+    private void assertReport(String expectedReport, ReportNode reportNode) throws IOException {
+        StringWriter sw = new StringWriter();
+        reportNode.print(sw);
+        assertEquals(expectedReport, TestUtil.normalizeLineSeparator(sw.toString()));
+    }
+
     @AutoService(ModelResolver.class)
     public static class ControllableModelResolver implements ModelResolver {
 
@@ -375,6 +407,7 @@ class DynawoModelsSupplierTest {
             if (config == null) {
                 return null;
             }
+            reportNode.newReportNode().withMessageTemplate("Controllable model %s selected".formatted(config.model())).add();
             return new DynamicModelConfig(config.model(), config.group(), groupType, properties);
         }
     }

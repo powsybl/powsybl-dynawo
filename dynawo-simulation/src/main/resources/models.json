@@ -1,10 +1,17 @@
 {
   "BASE_GENERATOR": {
-    "defaultLib": "GeneratorFictitious",
+    "defaultLib": "GeneratorAlphaBeta",
     "libs": [
       {
         "lib": "GeneratorFictitious",
-        "doc": "Simplified generator model with voltage-dependent active and reactive power."
+        "doc": "Simplified generator model with voltage-dependent active and reactive power.",
+        "maxVersion": "1.7.0",
+        "endCause": "Renamed GeneratorAlphaBeta"
+      },
+      {
+        "lib": "GeneratorAlphaBeta",
+        "doc": "Simplified generator model with voltage-dependent active and reactive power.",
+        "minVersion": "1.8.0"
       },
       {
         "lib": "GeneratorPVFixed",
@@ -843,18 +850,12 @@
       {
         "lib": "WTG4AWeccCurrentSource",
         "doc": "WECC Wind Turbine model with a simplified drive train model WTGTA, current control REECA, and generator/converter REGCB with a current source as interface with the grid.",
-        "internalModelPrefix": "WTG4A",
-        "properties": [
-          "SYNCHRONIZED"
-        ]
+        "internalModelPrefix": "WTG4A"
       },
       {
         "lib": "WTG4BWeccCurrentSource",
         "doc": "WECC Wind Turbine model with a simplified drive train model WTGTB, current control REECA, and generator/converter REGCB with a current source as interface with the grid.",
-        "internalModelPrefix": "WTG4B",
-        "properties": [
-          "SYNCHRONIZED"
-        ]
+        "internalModelPrefix": "WTG4B"
       },
       {
         "lib": "WT4AWeccCurrentSource",
@@ -870,48 +871,50 @@
         "lib": "PhotovoltaicsWeccCurrentSource",
         "doc": "WECC Photovoltaics grid following model with plant control REPCA, current control REECB, generator/converter REGCB with a current source as interface with the grid.",
         "internalModelPrefix": "photovoltaics",
-        "maxVersion": "1.6.0",
-        "endCause": "Renamed PhotovoltaicsWeccCurrentSourceB",
-        "properties": [
-          "SYNCHRONIZED"
-        ]
+        "minVersion": "1.8.0"
       },
       {
         "lib": "PhotovoltaicsWeccCurrentSourceB",
         "doc": "WECC Photovoltaics grid following model with plant control REPCA, current control REECB, generator/converter REGCB with a current source as interface with the grid.",
         "internalModelPrefix": "photovoltaics",
         "minVersion": "1.7.0",
-        "properties": [
-          "SYNCHRONIZED"
-        ]
+        "maxVersion": "1.7.0",
+        "endCause": "Renamed PhotovoltaicsWeccCurrentSource"
       },
       {
         "lib": "PhotovoltaicsWeccVoltageSource",
         "doc": "WECC Photovoltaics grid following model with plant control REPCA, current control REECB, generator/converter REGCB with a voltage source as interface with the grid.",
         "internalModelPrefix": "photovoltaics",
         "maxVersion": "1.6.0",
-        "endCause": "Renamed PhotovoltaicsWeccVoltageSourceB",
-        "properties": [
-          "SYNCHRONIZED"
-        ]
+        "endCause": "Renamed PhotovoltaicsWeccVoltageSourceB"
       },
       {
         "lib": "PhotovoltaicsWeccVoltageSourceA",
         "doc": "WECC Photovoltaics grid following model with plant control REPCA, current control REECA, generator/converter REGCB with a voltage source as interface with the grid.",
         "internalModelPrefix": "photovoltaics",
         "minVersion": "1.7.0",
-        "properties": [
-          "SYNCHRONIZED"
-        ]
+        "maxVersion": "1.7.0",
+        "endCause": "Renamed PhotovoltaicsWeccVoltageSource1"
+      },
+      {
+        "lib": "PhotovoltaicsWeccVoltageSource1",
+        "doc": "WECC Photovoltaics grid following model with plant control REPCA, current control REECA, generator/converter REGCB with a voltage source as interface with the grid.",
+        "internalModelPrefix": "photovoltaics",
+        "minVersion": "1.8.0"
       },
       {
         "lib": "PhotovoltaicsWeccVoltageSourceB",
         "doc": "WECC Photovoltaics grid following model with plant control REPCA, current control REECB, generator/converter REGCB with a voltage source as interface with the grid.",
         "internalModelPrefix": "photovoltaics",
         "minVersion": "1.7.0",
-        "properties": [
-          "SYNCHRONIZED"
-        ]
+        "maxVersion": "1.7.0",
+        "endCause": "Renamed PhotovoltaicsWeccVoltageSource2"
+      },
+      {
+        "lib": "PhotovoltaicsWeccVoltageSource2",
+        "doc": "WECC Photovoltaics grid following model with plant control REPCA, current control REECB, generator/converter REGCB with a voltage source as interface with the grid.",
+        "internalModelPrefix": "photovoltaics",
+        "minVersion": "1.8.0"
       }
     ]
   },
@@ -920,24 +923,15 @@
     "libs": [
       {
         "lib": "GridFormingConverterDroopControl",
-        "doc": "Grid forming converter model with droop control.",
-        "properties": [
-          "SYNCHRONIZED"
-        ]
+        "doc": "Grid forming converter model with droop control."
       },
       {
         "lib": "GridFormingConverterMatchingControl",
-        "doc": "Grid forming converter model with matching control.",
-        "properties": [
-          "SYNCHRONIZED"
-        ]
+        "doc": "Grid forming converter model with matching control."
       },
       {
         "lib": "GridFormingConverterDispatchableVirtualOscillatorControl",
-        "doc": "Grid forming converter model with Dispatchable Virtual Oscillator (DVO) control.",
-        "properties": [
-          "SYNCHRONIZED"
-        ]
+        "doc": "Grid forming converter model with Dispatchable Virtual Oscillator (DVO) control."
       }
     ]
   },
