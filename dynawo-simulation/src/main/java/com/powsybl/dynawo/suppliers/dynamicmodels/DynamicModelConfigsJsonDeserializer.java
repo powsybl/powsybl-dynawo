@@ -32,21 +32,14 @@ public class DynamicModelConfigsJsonDeserializer extends StdDeserializer<Dynamic
         List<DynamicAlternativeModelsConfig> altModelConfigList = new ArrayList<>();
         List<DynamicMultipleModel> multipleModelList = new ArrayList<>();
         JsonUtil.parseObject(parser, name -> {
+            boolean handled = true;
             switch (name) {
-                case "models" -> {
-                    JsonUtil.parseObjectArray(parser, modelConfigList::add, DynamicModelConfigsJsonDeserializer::parseModelConfig);
-                    return true;
-                }
-                case "alternativeModels" -> {
-                    JsonUtil.parseObjectArray(parser, altModelConfigList::add, DynamicModelConfigsJsonDeserializer::parseAlternativeModelConfig);
-                    return true;
-                }
-                case "multipleModels" -> {
-                    JsonUtil.parseObjectArray(parser, multipleModelList::add, DynamicModelConfigsJsonDeserializer::parseMultipleModel);
-                    return true;
-                }
+                case "models" -> JsonUtil.parseObjectArray(parser, modelConfigList::add, DynamicModelConfigsJsonDeserializer::parseModelConfig);
+                case "alternativeModels" -> JsonUtil.parseObjectArray(parser, altModelConfigList::add, DynamicModelConfigsJsonDeserializer::parseAlternativeModelConfig);
+                case "multipleModels" -> JsonUtil.parseObjectArray(parser, multipleModelList::add, DynamicModelConfigsJsonDeserializer::parseMultipleModel);
+                default -> handled = false;
             }
-            return false;
+            return handled;
         });
         return new DynamicModelConfigs(modelConfigList, altModelConfigList, multipleModelList);
     }
