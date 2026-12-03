@@ -10,7 +10,8 @@
     "networkParameters" : {
       "id" : "Network",
       "parameters" : { },
-      "references" : [ ]
+      "references" : { },
+      "prefixParameters" : { }
     },
     "solverParameters" : {
       "id" : "SIM",
@@ -26,7 +27,8 @@
           "value" : "1e-4"
         }
       },
-      "references" : [ ]
+      "references" : { },
+      "prefixParameters" : { }
     },
     "solverType" : "SIM",
     "mergeLoads" : false,
@@ -43,6 +45,7 @@
     "specificLogs" : [ ],
     "criteriaFilePath" : null,
     "additionalModelsPath" : null,
+    "dumpInitValues" : false,
     "modelsParameters" : [ {
       "id" : "test",
       "parameters" : {
@@ -57,7 +60,8 @@
           "value" : "aString"
         }
       },
-      "references" : [ ]
+      "references" : { },
+      "prefixParameters" : { }
     } ]
   }
 }

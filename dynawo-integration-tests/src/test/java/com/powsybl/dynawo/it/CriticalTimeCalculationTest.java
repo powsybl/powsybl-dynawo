@@ -11,7 +11,6 @@ import com.powsybl.commons.datasource.ResourceSet;
 import com.powsybl.commons.report.PowsyblCoreReportResourceBundle;
 import com.powsybl.commons.report.ReportNode;
 import com.powsybl.commons.test.PowsyblTestReportResourceBundle;
-import com.powsybl.computation.local.LocalComputationManager;
 import com.powsybl.dynamicsimulation.groovy.DynamicModelGroovyExtension;
 import com.powsybl.dynamicsimulation.groovy.GroovyDynamicModelsSupplier;
 import com.powsybl.dynamicsimulation.groovy.GroovyExtension;
@@ -60,9 +59,7 @@ class CriticalTimeCalculationTest extends AbstractDynawoTest {
     @BeforeEach
     void setUp() throws Exception {
         super.setUp();
-        computationManager = LocalComputationManager.getDefault();
-        java.nio.file.Path p = Path.of("/dynaflow-launcher");
-        provider = new CriticalTimeCalculationProvider(new DynawoAlgorithmsConfig(p, true));
+        provider = new CriticalTimeCalculationProvider(new DynawoAlgorithmsConfig(Path.of("/dynaflow-launcher"), true));
         dynawoSimulationParameters = new DynawoSimulationParameters();
         parameters = CriticalTimeCalculationParameters.builder()
                 .setStartTime(0)

@@ -11,11 +11,11 @@ import com.powsybl.commons.report.ReportNode;
 import com.powsybl.computation.Command;
 import com.powsybl.computation.ExecutionReport;
 import com.powsybl.dynawo.algorithms.AbstractDynawoAlgorithmsHandler;
-import com.powsybl.dynawo.criticaltimecalculation.xml.NodeFaultsDydXml;
-import com.powsybl.dynawo.criticaltimecalculation.xml.NodeFaultsParXml;
 import com.powsybl.dynawo.criticaltimecalculation.results.CriticalTimeCalculationResults;
 import com.powsybl.dynawo.criticaltimecalculation.results.XmlCriticalTimeCalculationResultsParser;
 import com.powsybl.dynawo.criticaltimecalculation.xml.MultipleJobsXml;
+import com.powsybl.dynawo.criticaltimecalculation.xml.NodeFaultsDydXml;
+import com.powsybl.dynawo.criticaltimecalculation.xml.NodeFaultsParXml;
 import com.powsybl.dynawo.xml.JobsXml;
 
 import javax.xml.stream.XMLStreamException;

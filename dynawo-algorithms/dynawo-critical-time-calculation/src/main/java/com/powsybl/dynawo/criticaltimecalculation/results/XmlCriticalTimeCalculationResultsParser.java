@@ -38,7 +38,7 @@ public final class XmlCriticalTimeCalculationResultsParser extends AbstractXmlAg
     }
 
     private static void readCriticalTimeCalculationResult(String elementName, XMLStreamReader xmlReader, Consumer<CriticalTimeCalculationResult> resultConsumer) {
-        if (elementName.equals("scenarioResults")) {
+        if ("scenarioResults".equals(elementName)) {
             String id = xmlReader.getAttributeValue(null, ID);
             String status = xmlReader.getAttributeValue(null, STATUS);
             String criticalTime = xmlReader.getAttributeValue(null, CRITICAL_TIME);

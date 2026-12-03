@@ -8,7 +8,6 @@
 package com.powsybl.dynawo.algorithms.xml;
 
 import com.powsybl.dynawo.algorithms.ContingencyEventModels;
-import com.powsybl.dynawo.algorithms.NodeFaultEventModels;
 import com.powsybl.dynawo.xml.XmlStreamWriterFactory;
 
 import javax.xml.stream.XMLStreamException;

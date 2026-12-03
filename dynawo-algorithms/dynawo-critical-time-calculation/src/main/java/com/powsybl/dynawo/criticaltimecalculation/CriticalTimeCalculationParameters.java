@@ -30,6 +30,7 @@ public final class CriticalTimeCalculationParameters {
         SIMPLE,
         COMPLEX
     }
+
     public static class Builder {
 
         private double startTime = DEFAULT_START_TIME;

@@ -25,7 +25,7 @@ public final class CriticalTimeCalculationResultUtil {
     static Optional<CriticalTimeCalculationResult> createCriticalTimeCalculationResult(String id, String status,
                                                                                        String criticalTime) {
         if (id == null || status == null) {
-            LOGGER.warn("Inconsistent load increase result entry (id: '{}', status: '{}', criticalTime: '{}' )", id, status, criticalTime);
+            LOGGER.warn("Inconsistent critical time result entry (id: '{}', status: '{}', criticalTime: '{}' )", id, status, criticalTime);
         } else {
             double criticalTimeValue = (criticalTime != null) ? Double.parseDouble(criticalTime) : Double.NaN;
             try {

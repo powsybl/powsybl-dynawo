@@ -11,7 +11,6 @@ import com.powsybl.commons.Versionable;
 import com.powsybl.dynamicsimulation.DynamicModelsSupplier;
 import com.powsybl.dynawo.criticaltimecalculation.nodefaults.NodeFaultsProvider;
 import com.powsybl.dynawo.criticaltimecalculation.results.CriticalTimeCalculationResults;
-
 import com.powsybl.iidm.network.Network;
 
 import java.util.concurrent.CompletableFuture;

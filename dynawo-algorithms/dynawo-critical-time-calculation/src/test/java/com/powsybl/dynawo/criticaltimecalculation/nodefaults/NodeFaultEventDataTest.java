@@ -6,9 +6,8 @@
  * SPDX-License-Identifier: MPL-2.0
  */
 
-package com.powsybl.dynawo.criticaltimecalculation.nodeFaults;
+package com.powsybl.dynawo.criticaltimecalculation.nodefaults;
 
-import com.powsybl.dynawo.criticaltimecalculation.nodefaults.NodeFaultEventData;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.test.EurostagTutorialExample1Factory;
 import org.junit.jupiter.params.ParameterizedTest;

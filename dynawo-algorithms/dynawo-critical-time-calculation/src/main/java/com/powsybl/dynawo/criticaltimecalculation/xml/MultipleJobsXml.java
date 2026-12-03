@@ -7,10 +7,10 @@
  */
 package com.powsybl.dynawo.criticaltimecalculation.xml;
 
-import com.powsybl.dynawo.criticaltimecalculation.nodefaults.NodeFaultEventModels;
 import com.powsybl.dynawo.algorithms.xml.XmlUtil;
 import com.powsybl.dynawo.criticaltimecalculation.CriticalTimeCalculationContext;
 import com.powsybl.dynawo.criticaltimecalculation.CriticalTimeCalculationParameters;
+import com.powsybl.dynawo.criticaltimecalculation.nodefaults.NodeFaultEventModels;
 import com.powsybl.dynawo.models.BlackBoxModel;
 
 import javax.xml.stream.XMLStreamException;

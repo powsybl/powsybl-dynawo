@@ -7,9 +7,9 @@
  */
 package com.powsybl.dynawo.criticaltimecalculation.xml;
 
-import com.powsybl.dynawo.criticaltimecalculation.nodefaults.NodeFaultEventData;
 import com.powsybl.dynawo.criticaltimecalculation.CriticalTimeCalculationContext;
 import com.powsybl.dynawo.criticaltimecalculation.CriticalTimeCalculationParameters;
+import com.powsybl.dynawo.criticaltimecalculation.nodefaults.NodeFaultEventData;
 import com.powsybl.dynawo.xml.AbstractDynamicModelXmlTest;
 import com.powsybl.iidm.network.test.EurostagTutorialExample1Factory;
 import org.junit.jupiter.api.Test;

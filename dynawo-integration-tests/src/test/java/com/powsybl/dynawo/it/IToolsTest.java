@@ -241,7 +241,7 @@ class IToolsTest extends AbstractDynawoTest {
             "--dynamic-models-file", "dynamicModels.groovy",
             "--node-faults-file", "nodeFaults.json",
             "--parameters-file", "CriticalTimeCalculationParameters.json"};
-        int status = TOOLS.run(args, toolContext);
+        int status = tools.run(args, toolContext);
 
         assertEquals(CommandLineTools.COMMAND_OK_STATUS, status);
         String expectedOutput = new String(getResourceAsStream("/itools/ctc_out.txt").readAllBytes(), StandardCharsets.UTF_8);

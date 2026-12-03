@@ -8,7 +8,6 @@
 package com.powsybl.dynawo.criticaltimecalculation;
 
 import com.powsybl.dynawo.criticaltimecalculation.CriticalTimeCalculationParameters.Mode;
-
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;

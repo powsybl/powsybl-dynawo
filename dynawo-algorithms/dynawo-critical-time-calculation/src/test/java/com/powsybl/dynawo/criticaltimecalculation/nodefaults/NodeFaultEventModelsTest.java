@@ -5,13 +5,10 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  * SPDX-License-Identifier: MPL-2.0
  */
-package com.powsybl.dynawo.criticaltimecalculation.nodeFaults;
+package com.powsybl.dynawo.criticaltimecalculation.nodefaults;
 
 import com.powsybl.commons.report.ReportNode;
 import com.powsybl.dynawo.BlackBoxModelSupplier;
-import com.powsybl.dynawo.criticaltimecalculation.nodefaults.NodeFaultEventData;
-import com.powsybl.dynawo.criticaltimecalculation.nodefaults.NodeFaultEventModels;
-import com.powsybl.dynawo.criticaltimecalculation.nodefaults.NodeFaultEventModelsFactory;
 import com.powsybl.dynawo.models.generators.BaseGeneratorBuilder;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.test.EurostagTutorialExample1Factory;

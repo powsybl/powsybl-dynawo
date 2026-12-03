@@ -74,7 +74,7 @@ Critical Time Calculation results:
 +-------------+--------------------+---------------+
 | Id          | Status             | Critical Time |
 +-------------+--------------------+---------------+
-| NodeFault_0 | RESULT_FOUND       | 1,00000       |
+| NodeFault_0 | RESULT_FOUND       | 1.00000       |
 | NodeFault_1 | CT_BELOW_MIN_BOUND | inv           |
 | NodeFault_2 | CT_ABOVE_MAX_BOUND | inv           |
 +-------------+--------------------+---------------+
