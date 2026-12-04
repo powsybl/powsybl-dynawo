@@ -30,14 +30,6 @@ public class IecBuilder extends AbstractGeneratorBuilder<IecBuilder> {
 
     private AbstractIecGen.MeasurementType measurementType;
 
-    public static IecBuilder of(Network network) {
-        return of(network, ReportNode.NO_OP);
-    }
-
-    public static IecBuilder of(Network network, ReportNode reportNode) {
-        return new IecBuilder(network, MODEL_CONFIGS.getDefaultModelConfig(), reportNode);
-    }
-
     public static IecBuilder of(Network network, String modelName) {
         return of(network, modelName, ReportNode.NO_OP);
     }
@@ -45,10 +37,6 @@ public class IecBuilder extends AbstractGeneratorBuilder<IecBuilder> {
     public static IecBuilder of(Network network, String modelName, ReportNode reportNode) {
         ModelConfig modelConfig = MODEL_CONFIGS.getModelConfig(modelName, reportNode);
         return modelConfig != null ? new IecBuilder(network, modelConfig, reportNode) : null;
-    }
-
-    public static ModelInfo getDefaultModelInfo() {
-        return MODEL_CONFIGS.getDefaultModelConfig();
     }
 
     public static Collection<ModelInfo> getSupportedModelInfos() {

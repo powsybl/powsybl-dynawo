@@ -900,7 +900,6 @@
     ]
   },
   "IEC": {
-    "defaultLib": "IECWT4ACurrentSource2015",
     "libs": [
       {
         "lib": "IECWT4ACurrentSource2015",

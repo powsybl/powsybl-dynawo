@@ -110,7 +110,7 @@ class BuildersTest {
         assertNull(SynchronousGeneratorBuilder.of(NETWORK, getFirstModelName(SynchronousGeneratorBuilder::getSupportedModelInfos)).build());
         assertNull(InertialGridBuilder.of(NETWORK, getFirstModelName(InertialGridBuilder::getSupportedModelInfos)).build());
         assertNull(WeccBuilder.of(NETWORK, getFirstModelName(WeccBuilder::getSupportedModelInfos)).build());
-        assertNull(IecBuilder.of(NETWORK, getFirstModelName(WeccBuilder::getSupportedModelInfos)).build());
+        assertNull(IecBuilder.of(NETWORK, getFirstModelName(IecBuilder::getSupportedModelInfos)).build());
         assertNull(GridFormingConverterBuilder.of(NETWORK, getFirstModelName(GridFormingConverterBuilder::getSupportedModelInfos)).build());
         assertNull(SignalNGeneratorBuilder.of(NETWORK, getFirstModelName(SignalNGeneratorBuilder::getSupportedModelInfos)).build());
         // HVDC

@@ -282,12 +282,14 @@ class DynawoSimulationTest extends AbstractDynawoTest {
                         n -> IecBuilder.of(n, "IECWT4ACurrentSource2015")
                                 .staticId(genId)
                                 .parameterSetId("WT4A")
-                                .build()),
+                                .build(),
+                        null),
                 Arguments.of((Function<Network, BlackBoxModel>)
                         n -> IecBuilder.of(n, "IECWPP4BCurrentSource2020")
                                 .staticId(genId)
                                 .parameterSetId("WPP4B_2020")
-                                .build()),
+                                .build(),
+                        null),
                 Arguments.of((Function<Network, BlackBoxModel>)
                         n -> GridFormingConverterBuilder.of(n, "GridFormingConverterDroopControl")
                                 .staticId(genId)
