@@ -46,6 +46,12 @@ public abstract class AbstractHvdcBuilder<R extends AbstractEquipmentModelBuilde
         return self();
     }
 
+    protected boolean calculateInverted() {
+        return inverted != null
+                ? inverted
+                : HvdcLine.ConvertersMode.SIDE_1_INVERTER_SIDE_2_RECTIFIER == getEquipment().getConvertersMode();
+    }
+
     @Override
     protected HvdcLine findEquipment(String staticId) {
         return network.getHvdcLine(staticId);
@@ -68,9 +74,9 @@ public abstract class AbstractHvdcBuilder<R extends AbstractEquipmentModelBuilde
     public BaseHvdc build() {
         if (isInstantiable()) {
             if (modelConfig.isDangling()) {
-                return new HvdcDangling(getEquipment(), parameterSetId, modelConfig, varNameHandler, danglingSide, inverted);
+                return new HvdcDangling(getEquipment(), parameterSetId, modelConfig, varNameHandler, danglingSide, calculateInverted());
             } else {
-                return new BaseHvdc(getEquipment(), parameterSetId, modelConfig, varNameHandler, inverted);
+                return new BaseHvdc(getEquipment(), parameterSetId, modelConfig, varNameHandler, calculateInverted());
             }
         }
         return null;
