@@ -12,6 +12,7 @@ import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
 import com.powsybl.commons.json.JsonUtil;
 import com.powsybl.dynawo.suppliers.*;
+import com.powsybl.iidm.network.IdentifiableType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -29,17 +30,18 @@ public class DynamicModelConfigsJsonDeserializer extends StdDeserializer<Dynamic
     public DynamicModelConfigs deserialize(JsonParser parser, DeserializationContext context) {
         List<DynamicModelConfig> modelConfigList = new ArrayList<>();
         List<DynamicAlternativeModelsConfig> altModelConfigList = new ArrayList<>();
+        List<DynamicMultipleModelsConfig> multipleModelList = new ArrayList<>();
         JsonUtil.parseObject(parser, name -> {
-            if (name.equals("models")) {
-                JsonUtil.parseObjectArray(parser, modelConfigList::add, DynamicModelConfigsJsonDeserializer::parseModelConfig);
-                return true;
-            } else if (name.equals("alternativeModels")) {
-                JsonUtil.parseObjectArray(parser, altModelConfigList::add, DynamicModelConfigsJsonDeserializer::parseAlternativeModelConfig);
-                return true;
+            boolean handled = true;
+            switch (name) {
+                case "models" -> JsonUtil.parseObjectArray(parser, modelConfigList::add, DynamicModelConfigsJsonDeserializer::parseModelConfig);
+                case "alternativeModels" -> JsonUtil.parseObjectArray(parser, altModelConfigList::add, DynamicModelConfigsJsonDeserializer::parseAlternativeModelConfig);
+                case "multipleModels" -> JsonUtil.parseObjectArray(parser, multipleModelList::add, DynamicModelConfigsJsonDeserializer::parseMultipleModel);
+                default -> handled = false;
             }
-            return false;
+            return handled;
         });
-        return new DynamicModelConfigs(modelConfigList, altModelConfigList);
+        return new DynamicModelConfigs(modelConfigList, altModelConfigList, multipleModelList);
     }
 
     private static DynamicModelConfig parseModelConfig(JsonParser parser) {
@@ -100,5 +102,22 @@ public class DynamicModelConfigsJsonDeserializer extends StdDeserializer<Dynamic
             return handled;
         });
         return new AlternativeModelConfig(parsingContext.model, parsingContext.group);
+    }
+
+    public static DynamicMultipleModelsConfig parseMultipleModel(JsonParser parser) {
+        var parsingContext = new Object() {
+            String resolverName = null;
+            IdentifiableType identifiableType = null;
+        };
+        JsonUtil.parseObject(parser, name -> {
+            boolean handled = true;
+            switch (name) {
+                case "resolverName" -> parsingContext.resolverName = parser.nextTextValue();
+                case "identifiableType" -> parsingContext.identifiableType = IdentifiableType.valueOf(parser.nextTextValue());
+                default -> handled = false;
+            }
+            return handled;
+        });
+        return new DynamicMultipleModelsConfig(parsingContext.resolverName, parsingContext.identifiableType);
     }
 }
