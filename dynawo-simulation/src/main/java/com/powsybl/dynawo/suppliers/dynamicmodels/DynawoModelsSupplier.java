@@ -72,12 +72,14 @@ public class DynawoModelsSupplier implements DynamicModelsSupplier {
         ReportNode alternativeModelsReportNode = dynamicModelConfigs.hasDynamicAlternativeModels() ? createAlternativeModelsReportNode(supplierReportNode) : null;
         ReportNode multipleModelsReportNode = dynamicModelConfigs.hasMultipleModels() ? createMultiplesModelsReportNode(supplierReportNode) : null;
         List<DynamicModel> models = Stream.concat(dynamicModelConfigs.dynamicModelConfigList().stream(), resolveAlternativeModelsStream(network, alternativeModelsReportNode))
+                .filter(Objects::nonNull)
                 .map(dynamicModelConfig -> buildDynamicModel(dynamicModelConfig, network, supplierReportNode))
                 .filter(Objects::nonNull)
                 .toList();
 
         if (dynamicModelConfigs.hasMultipleModels()) {
             Stream<DynamicModel> multiModelStream = resolveMultipleModelsStream(network, models, multipleModelsReportNode)
+                    .filter(Objects::nonNull)
                     .map(dynamicModelConfig -> buildDynamicModel(dynamicModelConfig, network, supplierReportNode))
                     .filter(Objects::nonNull);
             return Stream.concat(models.stream(), multiModelStream).toList();
