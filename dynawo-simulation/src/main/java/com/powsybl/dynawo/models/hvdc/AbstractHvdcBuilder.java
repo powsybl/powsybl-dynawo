@@ -41,7 +41,7 @@ public abstract class AbstractHvdcBuilder<R extends AbstractEquipmentModelBuilde
         return self();
     }
 
-    public R inverted(Boolean inverted) {
+    public R inverted(boolean inverted) {
         this.inverted = inverted;
         return self();
     }
