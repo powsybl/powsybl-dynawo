@@ -20,6 +20,7 @@ import com.powsybl.dynawo.models.buses.InfiniteBusBuilder;
 import com.powsybl.dynawo.models.buses.StandardBusBuilder;
 import com.powsybl.dynawo.models.events.*;
 import com.powsybl.dynawo.models.generators.*;
+import com.powsybl.dynawo.models.generators.iec.IecBuilder;
 import com.powsybl.dynawo.models.hvdc.HvdcPBuilder;
 import com.powsybl.dynawo.models.hvdc.HvdcVscBuilder;
 import com.powsybl.dynawo.models.lines.LineBuilder;
@@ -65,6 +66,7 @@ class BuildersTest {
         assertNull(SynchronousGeneratorBuilder.of(NETWORK, WRONG_LIB));
         assertNull(InertialGridBuilder.of(NETWORK, WRONG_LIB));
         assertNull(WeccBuilder.of(NETWORK, WRONG_LIB));
+        assertNull(IecBuilder.of(NETWORK, WRONG_LIB));
         assertNull(GridFormingConverterBuilder.of(NETWORK, WRONG_LIB));
         assertNull(SignalNGeneratorBuilder.of(NETWORK, WRONG_LIB));
         // HVDC
@@ -108,6 +110,7 @@ class BuildersTest {
         assertNull(SynchronousGeneratorBuilder.of(NETWORK, getFirstModelName(SynchronousGeneratorBuilder::getSupportedModelInfos)).build());
         assertNull(InertialGridBuilder.of(NETWORK, getFirstModelName(InertialGridBuilder::getSupportedModelInfos)).build());
         assertNull(WeccBuilder.of(NETWORK, getFirstModelName(WeccBuilder::getSupportedModelInfos)).build());
+        assertNull(IecBuilder.of(NETWORK, getFirstModelName(IecBuilder::getSupportedModelInfos)).build());
         assertNull(GridFormingConverterBuilder.of(NETWORK, getFirstModelName(GridFormingConverterBuilder::getSupportedModelInfos)).build());
         assertNull(SignalNGeneratorBuilder.of(NETWORK, getFirstModelName(SignalNGeneratorBuilder::getSupportedModelInfos)).build());
         // HVDC
