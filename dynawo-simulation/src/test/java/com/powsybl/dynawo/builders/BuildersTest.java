@@ -7,12 +7,13 @@
  */
 package com.powsybl.dynawo.builders;
 
+import com.powsybl.dynawo.commons.DynawoConstants;
+import com.powsybl.dynawo.commons.DynawoVersion;
 import com.powsybl.dynawo.models.automationsystems.TapChangerAutomationSystemBuilder;
 import com.powsybl.dynawo.models.automationsystems.TapChangerBlockingAutomationSystemBuilder;
 import com.powsybl.dynawo.models.automationsystems.UnderVoltageAutomationSystemBuilder;
 import com.powsybl.dynawo.models.automationsystems.overloadmanagments.DynamicOverloadManagementSystemBuilder;
 import com.powsybl.dynawo.models.automationsystems.overloadmanagments.DynamicTwoLevelOverloadManagementSystemBuilder;
-import com.powsybl.dynawo.models.automationsystems.phaseshifters.PhaseShifterBlockingIAutomationSystemBuilder;
 import com.powsybl.dynawo.models.automationsystems.phaseshifters.PhaseShifterIAutomationSystemBuilder;
 import com.powsybl.dynawo.models.automationsystems.phaseshifters.PhaseShifterPAutomationSystemBuilder;
 import com.powsybl.dynawo.models.buses.InfiniteBusBuilder;
@@ -31,7 +32,9 @@ import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.test.SvcTestCaseFactory;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import java.util.Collection;
+import java.util.function.Function;
+
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
@@ -41,96 +44,6 @@ class BuildersTest {
 
     private static final Network NETWORK = SvcTestCaseFactory.create();
     private static final String WRONG_LIB = "wrongLib";
-
-    @Test
-    void testDefaultLibAutomationSystems() {
-        assertNotNull(UnderVoltageAutomationSystemBuilder.of(NETWORK));
-        assertNotNull(TapChangerBlockingAutomationSystemBuilder.of(NETWORK));
-        assertNotNull(TapChangerAutomationSystemBuilder.of(NETWORK));
-        assertNotNull(DynamicOverloadManagementSystemBuilder.of(NETWORK));
-        assertNotNull(DynamicTwoLevelOverloadManagementSystemBuilder.of(NETWORK));
-        assertNotNull(PhaseShifterIAutomationSystemBuilder.of(NETWORK));
-        assertNotNull(PhaseShifterBlockingIAutomationSystemBuilder.of(NETWORK));
-        assertNotNull(PhaseShifterPAutomationSystemBuilder.of(NETWORK));
-    }
-
-    @Test
-    void testDefaultLibEquipments() {
-        // Load
-        assertNotNull(BaseLoadBuilder.of(NETWORK));
-        assertNotNull(LoadOneTransformerBuilder.of(NETWORK));
-        assertNotNull(LoadOneTransformerTapChangerBuilder.of(NETWORK));
-        assertNotNull(LoadTwoTransformersBuilder.of(NETWORK));
-        assertNotNull(LoadTwoTransformersTapChangersBuilder.of(NETWORK));
-        // Bus
-        assertNotNull(StandardBusBuilder.of(NETWORK));
-        assertNotNull(InfiniteBusBuilder.of(NETWORK));
-        // Transformer
-        assertNotNull(TransformerFixedRatioBuilder.of(NETWORK));
-        // Line
-        assertNotNull(LineBuilder.of(NETWORK));
-        // Generator
-        assertNotNull(BaseGeneratorBuilder.of(NETWORK));
-        assertNotNull(SynchronizedGeneratorBuilder.of(NETWORK));
-        assertNotNull(SynchronousGeneratorBuilder.of(NETWORK));
-        assertNotNull(InertialGridBuilder.of(NETWORK));
-        assertNotNull(WeccBuilder.of(NETWORK));
-        assertNotNull(IecBuilder.of(NETWORK));
-        assertNotNull(GridFormingConverterBuilder.of(NETWORK));
-        assertNotNull(SignalNGeneratorBuilder.of(NETWORK));
-        // HVDC
-        assertNotNull(HvdcPBuilder.of(NETWORK));
-        assertNotNull(HvdcVscBuilder.of(NETWORK));
-        // Shunt
-        assertNotNull(BaseShuntBuilder.of(NETWORK));
-        // Static var comp
-        assertNotNull(BaseStaticVarCompensatorBuilder.of(NETWORK));
-    }
-
-    @Test
-    void testDefaultModelGetterAutomationSystems() {
-        assertNotNull(UnderVoltageAutomationSystemBuilder.getDefaultModelInfo());
-        assertNotNull(TapChangerBlockingAutomationSystemBuilder.getDefaultModelInfo());
-        assertNotNull(TapChangerAutomationSystemBuilder.getDefaultModelInfo());
-        assertNotNull(DynamicOverloadManagementSystemBuilder.getDefaultModelInfo());
-        assertNotNull(DynamicTwoLevelOverloadManagementSystemBuilder.getDefaultModelInfo());
-        assertNotNull(PhaseShifterIAutomationSystemBuilder.getDefaultModelInfo());
-        assertNotNull(PhaseShifterBlockingIAutomationSystemBuilder.getDefaultModelInfo());
-        assertNotNull(PhaseShifterPAutomationSystemBuilder.getDefaultModelInfo());
-    }
-
-    @Test
-    void testDefaultModelGetterEquipments() {
-        // Load
-        assertNotNull(BaseLoadBuilder.getDefaultModelInfo());
-        assertNotNull(LoadOneTransformerBuilder.getDefaultModelInfo());
-        assertNotNull(LoadOneTransformerTapChangerBuilder.getDefaultModelInfo());
-        assertNotNull(LoadTwoTransformersBuilder.getDefaultModelInfo());
-        assertNotNull(LoadTwoTransformersTapChangersBuilder.getDefaultModelInfo());
-        // Bus
-        assertNotNull(StandardBusBuilder.getDefaultModelInfo());
-        assertNotNull(InfiniteBusBuilder.getDefaultModelInfo());
-        // Transformer
-        assertNotNull(TransformerFixedRatioBuilder.getDefaultModelInfo());
-        // Line
-        assertNotNull(LineBuilder.getDefaultModelInfo());
-        // Generator
-        assertNotNull(BaseGeneratorBuilder.getDefaultModelInfo());
-        assertNotNull(SynchronizedGeneratorBuilder.getDefaultModelInfo());
-        assertNotNull(SynchronousGeneratorBuilder.getDefaultModelInfo());
-        assertNotNull(InertialGridBuilder.getDefaultModelInfo());
-        assertNotNull(WeccBuilder.getDefaultModelInfo());
-        assertNotNull(IecBuilder.getDefaultModelInfo());
-        assertNotNull(GridFormingConverterBuilder.getDefaultModelInfo());
-        assertNotNull(SignalNGeneratorBuilder.getDefaultModelInfo());
-        // HVDC
-        assertNotNull(HvdcPBuilder.getDefaultModelInfo());
-        assertNotNull(HvdcVscBuilder.getDefaultModelInfo());
-        // Shunt
-        assertNotNull(BaseShuntBuilder.getDefaultModelInfo());
-        // Static var comp
-        assertNotNull(BaseStaticVarCompensatorBuilder.getDefaultModelInfo());
-    }
 
     @Test
     void testWrongLibEquipments() {
@@ -179,45 +92,49 @@ class BuildersTest {
     @Test
     void testNotInstantiableEquipment() {
         // Load
-        assertNull(BaseLoadBuilder.of(NETWORK).build());
-        assertNull(LoadOneTransformerBuilder.of(NETWORK).build());
-        assertNull(LoadOneTransformerTapChangerBuilder.of(NETWORK).build());
-        assertNull(LoadTwoTransformersBuilder.of(NETWORK).build());
-        assertNull(LoadTwoTransformersTapChangersBuilder.of(NETWORK).build());
+        assertNull(BaseLoadBuilder.of(NETWORK, getFirstModelName(BaseLoadBuilder::getSupportedModelInfos)).build());
+        assertNull(LoadOneTransformerBuilder.of(NETWORK, getFirstModelName(LoadOneTransformerBuilder::getSupportedModelInfos)).build());
+        assertNull(LoadOneTransformerTapChangerBuilder.of(NETWORK, getFirstModelName(LoadOneTransformerTapChangerBuilder::getSupportedModelInfos)).build());
+        assertNull(LoadTwoTransformersBuilder.of(NETWORK, getFirstModelName(LoadTwoTransformersBuilder::getSupportedModelInfos)).build());
+        assertNull(LoadTwoTransformersTapChangersBuilder.of(NETWORK, getFirstModelName(LoadTwoTransformersTapChangersBuilder::getSupportedModelInfos)).build());
         // Bus
-        assertNull(StandardBusBuilder.of(NETWORK).build());
-        assertNull(InfiniteBusBuilder.of(NETWORK).build());
+        assertNull(StandardBusBuilder.of(NETWORK, getFirstModelName(StandardBusBuilder::getSupportedModelInfos)).build());
+        assertNull(InfiniteBusBuilder.of(NETWORK, getFirstModelName(InfiniteBusBuilder::getSupportedModelInfos)).build());
         // Transformer
-        assertNull(TransformerFixedRatioBuilder.of(NETWORK).build());
+        assertNull(TransformerFixedRatioBuilder.of(NETWORK, getFirstModelName(TransformerFixedRatioBuilder::getSupportedModelInfos)).build());
         // Line
-        assertNull(LineBuilder.of(NETWORK).build());
+        assertNull(LineBuilder.of(NETWORK, getFirstModelName(LineBuilder::getSupportedModelInfos)).build());
         // Generator
-        assertNull(BaseGeneratorBuilder.of(NETWORK).build());
-        assertNull(SynchronizedGeneratorBuilder.of(NETWORK).build());
-        assertNull(SynchronousGeneratorBuilder.of(NETWORK).build());
-        assertNull(InertialGridBuilder.of(NETWORK).build());
-        assertNull(WeccBuilder.of(NETWORK).build());
-        assertNull(IecBuilder.of(NETWORK).build());
-        assertNull(GridFormingConverterBuilder.of(NETWORK).build());
-        assertNull(SignalNGeneratorBuilder.of(NETWORK).build());
+        assertNull(BaseGeneratorBuilder.of(NETWORK, getFirstModelName(BaseGeneratorBuilder::getSupportedModelInfos)).build());
+        assertNull(SynchronizedGeneratorBuilder.of(NETWORK, getFirstModelName(SynchronizedGeneratorBuilder::getSupportedModelInfos)).build());
+        assertNull(SynchronousGeneratorBuilder.of(NETWORK, getFirstModelName(SynchronousGeneratorBuilder::getSupportedModelInfos)).build());
+        assertNull(InertialGridBuilder.of(NETWORK, getFirstModelName(InertialGridBuilder::getSupportedModelInfos)).build());
+        assertNull(WeccBuilder.of(NETWORK, getFirstModelName(WeccBuilder::getSupportedModelInfos)).build());
+        assertNull(IecBuilder.of(NETWORK, getFirstModelName(WeccBuilder::getSupportedModelInfos)).build());
+        assertNull(GridFormingConverterBuilder.of(NETWORK, getFirstModelName(GridFormingConverterBuilder::getSupportedModelInfos)).build());
+        assertNull(SignalNGeneratorBuilder.of(NETWORK, getFirstModelName(SignalNGeneratorBuilder::getSupportedModelInfos)).build());
         // HVDC
-        assertNull(HvdcPBuilder.of(NETWORK).build());
-        assertNull(HvdcVscBuilder.of(NETWORK).build());
+        assertNull(HvdcPBuilder.of(NETWORK, getFirstModelName(HvdcPBuilder::getSupportedModelInfos)).build());
+        assertNull(HvdcVscBuilder.of(NETWORK, getFirstModelName(HvdcVscBuilder::getSupportedModelInfos)).build());
         // Shunt
-        assertNull(BaseShuntBuilder.of(NETWORK).build());
+        assertNull(BaseShuntBuilder.of(NETWORK, getFirstModelName(BaseShuntBuilder::getSupportedModelInfos)).build());
         // Static var comp
-        assertNull(BaseStaticVarCompensatorBuilder.of(NETWORK).build());
+        assertNull(BaseStaticVarCompensatorBuilder.of(NETWORK, getFirstModelName(BaseStaticVarCompensatorBuilder::getSupportedModelInfos)).build());
     }
 
     @Test
     void testNotInstantiableAutomationSystem() {
-        assertNull(UnderVoltageAutomationSystemBuilder.of(NETWORK).build());
-        assertNull(TapChangerBlockingAutomationSystemBuilder.of(NETWORK).build());
-        assertNull(TapChangerAutomationSystemBuilder.of(NETWORK).build());
-        assertNull(DynamicOverloadManagementSystemBuilder.of(NETWORK).build());
-        assertNull(DynamicTwoLevelOverloadManagementSystemBuilder.of(NETWORK).build());
-        assertNull(PhaseShifterIAutomationSystemBuilder.of(NETWORK).build());
-        assertNull(PhaseShifterPAutomationSystemBuilder.of(NETWORK).build());
+        assertNull(UnderVoltageAutomationSystemBuilder.of(NETWORK, getFirstModelName(UnderVoltageAutomationSystemBuilder::getSupportedModelInfos)).build());
+        assertNull(TapChangerBlockingAutomationSystemBuilder.of(NETWORK, getFirstModelName(TapChangerBlockingAutomationSystemBuilder::getSupportedModelInfos)).build());
+        assertNull(TapChangerAutomationSystemBuilder.of(NETWORK, getFirstModelName(TapChangerAutomationSystemBuilder::getSupportedModelInfos)).build());
+        assertNull(DynamicOverloadManagementSystemBuilder.of(NETWORK, getFirstModelName(DynamicOverloadManagementSystemBuilder::getSupportedModelInfos)).build());
+        assertNull(DynamicTwoLevelOverloadManagementSystemBuilder.of(NETWORK, getFirstModelName(DynamicTwoLevelOverloadManagementSystemBuilder::getSupportedModelInfos)).build());
+        assertNull(PhaseShifterIAutomationSystemBuilder.of(NETWORK, getFirstModelName(PhaseShifterIAutomationSystemBuilder::getSupportedModelInfos)).build());
+        assertNull(PhaseShifterPAutomationSystemBuilder.of(NETWORK, getFirstModelName(PhaseShifterPAutomationSystemBuilder::getSupportedModelInfos)).build());
+    }
+
+    private String getFirstModelName(Function<DynawoVersion, Collection<ModelInfo>> modelInfosFunction) {
+        return modelInfosFunction.apply(DynawoConstants.CURRENT_VERSION).iterator().next().name();
     }
 
     @Test
