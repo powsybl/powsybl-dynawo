@@ -9,12 +9,10 @@ package com.powsybl.dynawo.models.events;
 
 import com.powsybl.dynamicsimulation.EventModel;
 import com.powsybl.dynawo.DynawoSimulationConstants;
-import com.powsybl.dynawo.ParametersAdder;
 import com.powsybl.dynawo.builders.EventModelInfo;
 import com.powsybl.dynawo.builders.VersionInterval;
 import com.powsybl.dynawo.models.AbstractBlackBoxModel;
 import com.powsybl.dynawo.models.VarMapping;
-import com.powsybl.dynawo.parameters.ParametersSet;
 import com.powsybl.iidm.network.Identifiable;
 
 import javax.xml.stream.XMLStreamException;
@@ -83,15 +81,7 @@ public abstract class AbstractEvent extends AbstractBlackBoxModel implements Eve
     }
 
     @Override
-    public void createDynamicModelParameters(ParametersAdder parametersAdder) {
-        ParametersSet paramSet = parametersAdder.addParametersSet(getParameterSetId());
-        createEventSpecificParameters(paramSet);
-    }
-
-    @Override
     public String getDefaultParFile() {
         return DynawoSimulationConstants.getSimulationParFile(getEquipment().getNetwork());
     }
-
-    protected abstract void createEventSpecificParameters(ParametersSet paramSet);
 }

@@ -77,19 +77,15 @@ public abstract class AbstractVariationEvent extends AbstractEvent implements Co
     @Override
     public void createDynamicModelParameters(ParametersAdder parametersAdder) {
         if (isConnected) {
-            super.createDynamicModelParameters(parametersAdder);
-        }
-    }
-
-    @Override
-    protected void createEventSpecificParameters(ParametersSet paramSet) {
-        if (equipmentModelType.getValue().isStep()) {
-            paramSet.addParameter("step_Value0", DOUBLE, "0.0");
-            paramSet.addParameter("step_tStep", DOUBLE, Double.toString(getStartTime()));
-            paramSet.addParameter("step_Height", DOUBLE, Double.toString(deltaValue));
-        } else {
-            paramSet.addParameter("event_tEvent", DOUBLE, Double.toString(getStartTime()));
-            paramSet.addParameter("event_stateEvent1", DOUBLE, Double.toString(deltaValue));
+            ParametersSet paramSet = parametersAdder.addParametersSet(getParameterSetId());
+            if (equipmentModelType.getValue().isStep()) {
+                paramSet.addParameter("step_Value0", DOUBLE, "0.0");
+                paramSet.addParameter("step_tStep", DOUBLE, Double.toString(getStartTime()));
+                paramSet.addParameter("step_Height", DOUBLE, Double.toString(deltaValue));
+            } else {
+                paramSet.addParameter("event_tEvent", DOUBLE, Double.toString(getStartTime()));
+                paramSet.addParameter("event_stateEvent1", DOUBLE, Double.toString(deltaValue));
+            }
         }
     }
 }

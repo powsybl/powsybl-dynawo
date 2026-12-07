@@ -7,6 +7,7 @@
  */
 package com.powsybl.dynawo.models.events;
 
+import com.powsybl.dynawo.ParametersAdder;
 import com.powsybl.dynawo.builders.EventModelInfo;
 import com.powsybl.dynawo.models.VarConnection;
 import com.powsybl.dynawo.models.buses.ActionConnectionPoint;
@@ -45,7 +46,8 @@ public class NodeFaultEvent extends AbstractEvent {
     }
 
     @Override
-    protected void createEventSpecificParameters(ParametersSet paramSet) {
+    public void createDynamicModelParameters(ParametersAdder parametersAdder) {
+        ParametersSet paramSet = parametersAdder.addParametersSet(getParameterSetId());
         paramSet.addParameter("fault_RPu", DOUBLE, Double.toString(rPu));
         paramSet.addParameter("fault_XPu", DOUBLE, Double.toString(xPu));
         paramSet.addParameter("fault_tBegin", DOUBLE, Double.toString(getStartTime()));

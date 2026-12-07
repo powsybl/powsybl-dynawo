@@ -63,14 +63,10 @@ public class EventBusDisconnection extends AbstractEvent implements ContextDepen
     @Override
     public void createDynamicModelParameters(ParametersAdder parametersAdder) {
         if (hasDefaultModel) {
-            super.createDynamicModelParameters(parametersAdder);
+            ParametersSet paramSet = parametersAdder.addParametersSet(getParameterSetId());
+            paramSet.addParameter("event_tEvent", DOUBLE, Double.toString(getStartTime()));
+            paramSet.addParameter("event_open", BOOL, Boolean.toString(disconnect));
         }
-    }
-
-    @Override
-    protected void createEventSpecificParameters(ParametersSet paramSet) {
-        paramSet.addParameter("event_tEvent", DOUBLE, Double.toString(getStartTime()));
-        paramSet.addParameter("event_open", BOOL, Boolean.toString(disconnect));
     }
 
     @Override
