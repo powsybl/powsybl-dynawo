@@ -44,15 +44,15 @@ abstract class AbstractIecGen extends AbstractEquipmentBlackBoxModel<Generator> 
     }
 
     private final List<VarMapping> varsMapping;
+    private final String terminalVarName;
 
-    protected AbstractIecGen(Generator generator, String parameterSetId, ModelConfig modelConfig, List<VarMapping> varsMapping) {
+    protected AbstractIecGen(Generator generator, String parameterSetId, ModelConfig modelConfig, List<VarMapping> varsMapping, String terminalVarName) {
         super(generator, parameterSetId, modelConfig);
         this.varsMapping = varsMapping;
+        this.terminalVarName = terminalVarName;
     }
 
     protected abstract String switchOffSignalNodeVarName();
-
-    protected abstract String getTerminalVarName();
 
     @Override
     public void createMacroConnections(MacroConnectionsAdder adder) {
@@ -61,7 +61,7 @@ abstract class AbstractIecGen extends AbstractEquipmentBlackBoxModel<Generator> 
 
     private List<VarConnection> getVarConnectionsWith(EquipmentConnectionPoint connected) {
         List<VarConnection> varConnections = new ArrayList<>();
-        varConnections.add(new VarConnection(getTerminalVarName(), connected.getTerminalVarName()));
+        varConnections.add(new VarConnection(terminalVarName, connected.getTerminalVarName()));
         connected.getSwitchOffSignalVarName()
                 .map(switchOff -> new VarConnection(switchOffSignalNodeVarName(), switchOff))
                 .ifPresent(varConnections::add);

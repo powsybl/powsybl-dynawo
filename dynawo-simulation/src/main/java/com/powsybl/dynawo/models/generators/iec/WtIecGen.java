@@ -18,13 +18,15 @@ import java.util.List;
  */
 public class WtIecGen extends AbstractIecGen {
 
+    private static final String TERMINAL_VAR_NAME = " WPP_terminal";
     private static final VarMapping STATE = new VarMapping("WT_wT4Injector_state", "state");
 
     protected WtIecGen(Generator generator, String parameterSetId, ModelConfig modelConfig, MeasurementType measurementType) {
         super(generator, parameterSetId, modelConfig, List.of(
                 new VarMapping("WT_%s_PPuSnRef".formatted(measurementType.getVariable()), "p"),
                 new VarMapping("WT_%s_QPuSnRef".formatted(measurementType.getVariable()), "q"),
-                STATE));
+                STATE),
+                TERMINAL_VAR_NAME);
     }
 
     @Override
@@ -40,11 +42,6 @@ public class WtIecGen extends AbstractIecGen {
     @Override
     public String getSwitchOffSignalAutomatonVarName() {
         return "WT_wT4Injector_switchOffSignal3";
-    }
-
-    @Override
-    protected String getTerminalVarName() {
-        return "WT_terminal";
     }
 
     @Override
