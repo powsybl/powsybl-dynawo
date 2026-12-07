@@ -30,19 +30,19 @@ class DisconnectDynamicBusEventXmlTest extends AbstractDynamicModelXmlTest {
 
     @Override
     protected void addDynamicModels() {
-        dynamicModels.add(BaseGeneratorBuilder.of(network, reportNode)
+        dynamicModels.add(BaseGeneratorBuilder.of(network, "GeneratorAlphaBeta", reportNode)
                 .staticId("G1")
                 .parameterSetId("gen")
                 .build());
-        dynamicModels.add(StandardBusBuilder.of(network, reportNode)
+        dynamicModels.add(StandardBusBuilder.of(network, "Bus", reportNode)
                 .staticId("B1")
                 .parameterSetId("bus")
                 .build());
-        dynamicModels.add(StandardBusBuilder.of(network, reportNode)
+        dynamicModels.add(StandardBusBuilder.of(network, "Bus", reportNode)
                 .staticId("B2")
                 .parameterSetId("bus")
                 .build());
-        dynamicModels.add(LineBuilder.of(network, reportNode)
+        dynamicModels.add(LineBuilder.of(network, "Line", reportNode)
                 .staticId("L1")
                 .parameterSetId("line")
                 .build());
@@ -60,7 +60,7 @@ class DisconnectDynamicBusEventXmlTest extends AbstractDynamicModelXmlTest {
         validate("parameters.xsd", "empty_par.xml", tmpDir.resolve(context.getSimulationParFile()));
         checkReport("""
                 + Test DYD
-                   Model GeneratorFictitious G1 instantiation OK
+                   Model GeneratorAlphaBeta G1 instantiation OK
                    Model Bus B1 instantiation OK
                    Model Bus B2 instantiation OK
                    Model Line L1 instantiation OK

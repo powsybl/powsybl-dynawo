@@ -48,30 +48,23 @@ public class ModelConfigsJsonDeserializer extends StdDeserializer<Map<String, Mo
         while (parser.nextToken() != JsonToken.END_OBJECT) {
             String category = parser.currentName();
             parser.nextToken();
-            configMap.put(category, parseModelConfigs(parser));
+            configMap.put(category, parseModelConfigs(category, parser));
         }
         return configMap;
     }
 
-    private static ModelConfigs parseModelConfigs(JsonParser parser) {
+    private static ModelConfigs parseModelConfigs(String category, JsonParser parser) {
         var parsingContext = new Object() {
-            String defaultLib = null;
             final SortedMap<String, ModelConfig> libs = new TreeMap<>();
         };
-        JsonUtil.parseObject(parser, name ->
-            switch (name) {
-                case "defaultLib" -> {
-                    parsingContext.defaultLib = parser.nextTextValue();
-                    yield true;
-                }
-                case "libs" -> {
-                    JsonUtil.parseObjectArray(parser, mc -> parsingContext.libs.put(mc.name(), mc), ModelConfigsJsonDeserializer::createModelConfig);
-                    yield true;
-                }
-                default -> false;
+        JsonUtil.parseObject(parser, name -> {
+            if ("libs".equals(name)) {
+                JsonUtil.parseObjectArray(parser, mc -> parsingContext.libs.put(mc.name(), mc), ModelConfigsJsonDeserializer::createModelConfig);
+                return true;
             }
-        );
-        return new ModelConfigs(parsingContext.libs, parsingContext.defaultLib);
+            return false;
+        });
+        return new ModelConfigs(category, parsingContext.libs);
     }
 
     private static ModelConfig createModelConfig(JsonParser parser) {

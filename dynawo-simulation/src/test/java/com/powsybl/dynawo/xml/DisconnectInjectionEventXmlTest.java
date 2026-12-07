@@ -8,8 +8,6 @@
 package com.powsybl.dynawo.xml;
 
 import com.powsybl.dynawo.DynawoSimulationConstants;
-import com.powsybl.dynawo.DynawoSimulationContext;
-import com.powsybl.dynawo.commons.DynawoVersion;
 import com.powsybl.dynawo.models.events.EventDisconnectionBuilder;
 import com.powsybl.dynawo.models.generators.BaseGeneratorBuilder;
 import com.powsybl.dynawo.models.generators.GridFormingConverterBuilder;
@@ -59,19 +57,14 @@ class DisconnectInjectionEventXmlTest extends AbstractDynamicModelXmlTest {
     }
 
     @Override
-    protected DynawoSimulationContext.Builder setupDynawoContextBuilder() {
-        return super.setupDynawoContextBuilder().currentVersion(DynawoVersion.createFromString("1.7.0"));
-    }
-
-    @Override
     protected void addDynamicModels() {
-        dynamicModels.add(BaseGeneratorBuilder.of(network)
+        dynamicModels.add(BaseGeneratorBuilder.of(network, "GeneratorAlphaBeta")
                 .staticId("GEN")
                 .build());
-        dynamicModels.add(InertialGridBuilder.of(network)
+        dynamicModels.add(InertialGridBuilder.of(network, "InertialGrid")
                 .staticId("GEN2")
                 .build());
-        dynamicModels.add(BaseLoadBuilder.of(network)
+        dynamicModels.add(BaseLoadBuilder.of(network, "LoadAlphaBeta")
                 .staticId("LOAD")
                 .build());
         dynamicModels.add(WeccBuilder.of(network, "WT4AWeccCurrentSource")

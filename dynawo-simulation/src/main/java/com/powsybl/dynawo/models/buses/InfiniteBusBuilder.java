@@ -22,29 +22,13 @@ public class InfiniteBusBuilder extends AbstractBusBuilder<InfiniteBusBuilder> {
     public static final String CATEGORY = "INFINITE_BUS";
     private static final ModelConfigs MODEL_CONFIGS = ModelConfigsHandler.getInstance().getModelConfigs(CATEGORY);
 
-    public static InfiniteBusBuilder of(Network network) {
-        return of(network, ReportNode.NO_OP);
-    }
-
-    public static InfiniteBusBuilder of(Network network, ReportNode reportNode) {
-        return new InfiniteBusBuilder(network, MODEL_CONFIGS.getDefaultModelConfig(), reportNode);
-    }
-
     public static InfiniteBusBuilder of(Network network, String modelName) {
         return of(network, modelName, ReportNode.NO_OP);
     }
 
     public static InfiniteBusBuilder of(Network network, String modelName, ReportNode reportNode) {
-        ModelConfig modelConfig = MODEL_CONFIGS.getModelConfig(modelName);
-        if (modelConfig == null) {
-            BuilderReports.reportModelNotFound(reportNode, CATEGORY, modelName);
-            return null;
-        }
-        return new InfiniteBusBuilder(network, modelConfig, reportNode);
-    }
-
-    public static ModelInfo getDefaultModelInfo() {
-        return MODEL_CONFIGS.getDefaultModelConfig();
+        ModelConfig modelConfig = MODEL_CONFIGS.getModelConfig(modelName, reportNode);
+        return modelConfig != null ? new InfiniteBusBuilder(network, modelConfig, reportNode) : null;
     }
 
     public static Collection<ModelInfo> getSupportedModelInfos() {

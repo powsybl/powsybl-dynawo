@@ -9,9 +9,13 @@ package com.powsybl.dynawo.suppliers;
 
 import com.google.auto.service.AutoService;
 import com.powsybl.commons.PowsyblException;
+import com.powsybl.commons.report.PowsyblCoreReportResourceBundle;
 import com.powsybl.commons.report.ReportNode;
+import com.powsybl.commons.test.PowsyblTestReportResourceBundle;
+import com.powsybl.commons.test.TestUtil;
 import com.powsybl.dynamicsimulation.DynamicModel;
 import com.powsybl.dynawo.builders.ModelConfigsHandler;
+import com.powsybl.dynawo.commons.PowsyblDynawoReportResourceBundle;
 import com.powsybl.dynawo.models.TransformerSide;
 import com.powsybl.dynawo.models.automationsystems.TapChangerAutomationSystemBuilder;
 import com.powsybl.dynawo.models.automationsystems.TapChangerBlockingAutomationSystemBuilder;
@@ -23,12 +27,10 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.StringWriter;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
@@ -48,19 +50,19 @@ class DynawoModelsSupplierTest {
                 .staticId("GEN")
                 .parameterSetId("DM_GEN")
                 .build();
-        DynamicModel tc = TapChangerAutomationSystemBuilder.of(network)
+        DynamicModel tc = TapChangerAutomationSystemBuilder.of(network, "TapChangerAutomationSystem")
                 .dynamicModelId("TC")
                 .parameterSetId("tc_par")
                 .staticId("LOAD")
                 .side(TransformerSide.LOW_VOLTAGE)
                 .build();
-        DynamicModel tcb = TapChangerBlockingAutomationSystemBuilder.of(network)
+        DynamicModel tcb = TapChangerBlockingAutomationSystemBuilder.of(network, "TapChangerBlockingAutomationSystem")
                 .dynamicModelId("TCB1")
                 .parameterSetId("tcb_par")
                 .transformers("NGEN_NHV1", "NHV2_NLOAD")
                 .uMeasurements(new Collection[]{List.of("OldNGen", "NGEN"), List.of("NHV1", "NHV2")})
                 .build();
-        DynamicModel tcb2 = TapChangerBlockingAutomationSystemBuilder.of(network)
+        DynamicModel tcb2 = TapChangerBlockingAutomationSystemBuilder.of(network, "TapChangerBlockingAutomationSystem")
                 .dynamicModelId("TCB2")
                 .parameterSetId("tcb_par")
                 .transformers("NGEN_NHV2")
@@ -122,10 +124,11 @@ class DynawoModelsSupplierTest {
     }
 
     @Test
-    void testAlternativeModels() {
+    void testAlternativeModels() throws IOException {
         Network network = EurostagTutorialExample1Factory.createWithLFResults();
+        ReportNode reportNode = createReportNode();
         DynamicModelConfigs configs = new DynamicModelConfigs(Collections.emptyList(), List.of(getAlternativeModelGenConfig()));
-        List<DynamicModel> models = new DynawoModelsSupplier(configs).get(network, ReportNode.NO_OP);
+        List<DynamicModel> models = new DynawoModelsSupplier(configs).get(network, reportNode);
 
         DynamicModel gen = SynchronizedGeneratorBuilder.of(network, "GeneratorPV")
                 .staticId("GEN")
@@ -133,6 +136,15 @@ class DynawoModelsSupplierTest {
                 .build();
         assertThat(models).hasSize(1).satisfiesExactly(
                 g -> assertThat(g).usingRecursiveComparison().isEqualTo(gen));
+
+        String expectedReport = """
+                + Supplier test
+                   + Dynawo Dynamic Models Supplier
+                      + Alternative models configuration resolving
+                         Controllable model GeneratorPV selected
+                      Model GeneratorPV GEN instantiation OK
+                """;
+        assertReport(expectedReport, reportNode);
     }
 
     @Test
@@ -162,7 +174,7 @@ class DynawoModelsSupplierTest {
     void testAlternativeModelNotFound() {
         Network network = EurostagTutorialExample1Factory.createWithLFResults();
         List<AlternativeModelConfig> genConfig = List.of(
-                new AlternativeModelConfig("GeneratorFictitious", "GF_"),
+                new AlternativeModelConfig("GeneratorAlphaBeta", "GF_"),
                 new AlternativeModelConfig("GeneratorPVFixed", "GPVF_")
         );
         DynamicAlternativeModelsConfig altModelGen = new DynamicAlternativeModelsConfig(
@@ -284,6 +296,23 @@ class DynawoModelsSupplierTest {
                         .build()));
     }
 
+    private ReportNode createReportNode() {
+        return ReportNode.newRootReportNode()
+                .withStrictMode(false)
+                .withLocale(Locale.US)
+                .withResourceBundles(PowsyblCoreReportResourceBundle.BASE_NAME,
+                        PowsyblDynawoReportResourceBundle.BASE_NAME,
+                        PowsyblTestReportResourceBundle.TEST_BASE_NAME)
+                .withMessageTemplate("supplierTest")
+                .build();
+    }
+
+    private void assertReport(String expectedReport, ReportNode reportNode) throws IOException {
+        StringWriter sw = new StringWriter();
+        reportNode.print(sw);
+        assertEquals(expectedReport, TestUtil.normalizeLineSeparator(sw.toString()));
+    }
+
     @AutoService(ModelResolver.class)
     public static class ControllableModelResolver implements ModelResolver {
 
@@ -303,6 +332,7 @@ class DynawoModelsSupplierTest {
             if (config == null) {
                 return null;
             }
+            reportNode.newReportNode().withMessageTemplate("Controllable model %s selected".formatted(config.model())).add();
             return new DynamicModelConfig(config.model(), config.group(), groupType, properties);
         }
     }

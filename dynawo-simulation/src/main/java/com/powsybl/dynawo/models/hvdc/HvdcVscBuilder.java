@@ -30,29 +30,13 @@ public class HvdcVscBuilder extends AbstractHvdcBuilder<HvdcVscBuilder> {
         return true;
     };
 
-    public static HvdcVscBuilder of(Network network) {
-        return of(network, ReportNode.NO_OP);
-    }
-
-    public static HvdcVscBuilder of(Network network, ReportNode reportNode) {
-        return new HvdcVscBuilder(network, MODEL_CONFIGS.getDefaultModelConfig(), reportNode);
-    }
-
     public static HvdcVscBuilder of(Network network, String modelName) {
         return of(network, modelName, ReportNode.NO_OP);
     }
 
     public static HvdcVscBuilder of(Network network, String modelName, ReportNode reportNode) {
-        ModelConfig modelConfig = MODEL_CONFIGS.getModelConfig(modelName);
-        if (modelConfig == null) {
-            BuilderReports.reportModelNotFound(reportNode, CATEGORY, modelName);
-            return null;
-        }
-        return new HvdcVscBuilder(network, modelConfig, reportNode);
-    }
-
-    public static ModelInfo getDefaultModelInfo() {
-        return MODEL_CONFIGS.getDefaultModelConfig();
+        ModelConfig modelConfig = MODEL_CONFIGS.getModelConfig(modelName, reportNode);
+        return modelConfig != null ? new HvdcVscBuilder(network, modelConfig, reportNode) : null;
     }
 
     public static Collection<ModelInfo> getSupportedModelInfos() {

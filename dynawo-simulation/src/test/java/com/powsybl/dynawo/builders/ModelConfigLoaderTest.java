@@ -39,7 +39,6 @@ class ModelConfigLoaderTest {
         String json = """
                 {
                     "miscGenerators": {
-                        "defaultLib": "WT4BWeccCurrentSource",
                         "libs": [
                             {
                               "lib": "PhotovoltaicsWeccCurrentSource",
@@ -102,7 +101,6 @@ class ModelConfigLoaderTest {
                 List.of(new VarMapping("wecc_state", "state")),
                 Map.of("terminal", "WT_terminal"));
 
-        assertEquals(defaultModel, synchroGens.getDefaultModelConfig());
         assertThat(synchroGens.getModelInfos())
                 .containsExactly(baseModel, defaultModel, completeModel)
                 // Check formatted info
@@ -119,24 +117,20 @@ class ModelConfigLoaderTest {
 
     @Test
     void mergeModelConfigs() {
-        ModelConfig defaultModel = new ModelConfig("AA");
-        ModelConfigs modelConfigs1 = new ModelConfigs(new TreeMap<>(Map.of(defaultModel.name(), defaultModel)), defaultModel.name());
+        ModelConfig modelConfigA = new ModelConfig("AA");
+        ModelConfigs modelConfigs1 = new ModelConfigs("CAT_1", new TreeMap<>(Map.of(modelConfigA.name(), modelConfigA)));
 
-        ModelConfig mc1 = new ModelConfig("BB");
-        ModelConfig mc2 = new ModelConfig("CC");
-        ModelConfigs modelConfigs2 = new ModelConfigs(new TreeMap<>(Map.of(mc1.name(), mc1, mc2.name(), mc2)), mc1.name());
+        ModelConfig modelConfigB = new ModelConfig("BB");
+        ModelConfig modelConfigC = new ModelConfig("CC");
+        ModelConfigs modelConfigs2 = new ModelConfigs("CAT_2", new TreeMap<>(Map.of(modelConfigB.name(), modelConfigB, modelConfigC.name(), modelConfigC)));
 
         modelConfigs1.addModelConfigs(modelConfigs2);
-        assertThat(modelConfigs1.getModelInfos()).containsExactly(
-                defaultModel,
-                new ModelConfig("BB"),
-                mc2);
-        assertEquals(defaultModel, modelConfigs1.getDefaultModelConfig());
+        assertThat(modelConfigs1.getModelInfos()).containsExactly(modelConfigA, modelConfigB, modelConfigC);
 
-        ModelConfigs modelConfigs3 = new ModelConfigs(new TreeMap<>(Map.of(mc2.name(), mc2)), null);
-        ModelConfigs modelConfigs4 = new ModelConfigs(new TreeMap<>(Map.of(defaultModel.name(), defaultModel)), defaultModel.name());
+        ModelConfigs modelConfigs3 = new ModelConfigs("CAT_3", new TreeMap<>(Map.of(modelConfigC.name(), modelConfigC)));
+        ModelConfigs modelConfigs4 = new ModelConfigs("CAT_4", new TreeMap<>(Map.of(modelConfigA.name(), modelConfigA)));
         modelConfigs3.addModelConfigs(modelConfigs4);
-        assertEquals(defaultModel, modelConfigs3.getDefaultModelConfig());
+        assertThat(modelConfigs3.getModelInfos()).containsExactly(modelConfigA, modelConfigC);
     }
 
     @Test
@@ -168,5 +162,31 @@ class ModelConfigLoaderTest {
                 .isInstanceOf(PowsyblException.class)
                 .hasMessage("Additional dynamic models configuration file not found");
 
+    }
+
+    @Test
+    void readError() {
+        String wrongJson = """
+                {
+                    "miscGenerators": {
+                        "errField": "test"
+                        "libs": [
+                            {
+                              "lib": "WT4AWeccCurrentSource",
+                              "doc": "WT4A Wecc generator"
+                                                          }
+                        ]
+                    }
+                }""";
+        ObjectMapper objectMapper = new ObjectMapper();
+        SimpleModule module = new SimpleModule();
+        module.addDeserializer(Map.class, new ModelConfigsJsonDeserializer());
+        objectMapper.registerModule(module);
+        TypeReference<Map<String, ModelConfigs>> typeReference = new TypeReference<>() {
+        };
+
+        assertThatThrownBy(() -> objectMapper.readValue(wrongJson, typeReference))
+                .isInstanceOf(PowsyblException.class)
+                .hasMessage("Unexpected field errField");
     }
 }
