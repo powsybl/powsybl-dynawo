@@ -61,7 +61,7 @@ public final class SecurityAnalysisContext extends DynawoSimulationContext {
             super.setupMacroConnections();
             this.contingencyEventModels = ContingencyEventModelsFactory.createFrom(contingencies,
                     securityParameters.getDynamicContingenciesParameters().getContingenciesStartTime(),
-                    network, blackBoxModelSupplier, simulationModels::hasMacroConnector, reportNode);
+                    network, blackBoxModelSupplier, simulationModels::hasMacroConnector, dynawoParameters, reportNode);
         }
 
         @Override

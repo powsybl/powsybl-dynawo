@@ -95,14 +95,14 @@ public final class MarginCalculationContext extends DynawoSimulationContext {
                     parameters.getLoadIncreaseStartTime(),
                     parameters.getLoadIncreaseStopTime(),
                     configureScaling(network));
-            loadVariationModels = LoadVariationModels.createFrom(blackBoxModelSupplier, loadVariationArea, dynamicModelsParameters::add,
+            loadVariationModels = LoadVariationModels.createFrom(blackBoxModelSupplier, loadVariationArea, parametersAdder,
                     dynawoParameters.getNetworkParameters(), DynawoSimulationConstants.getSimulationParFile(network), reportNode);
         }
 
         private void setupContingencyEventModels() {
             this.contingencyEventModels = ContingencyEventModelsFactory.createFrom(contingencies,
                     parameters.getContingenciesStartTime(), network, blackBoxModelSupplier,
-                    simulationModels::hasMacroConnector, reportNode);
+                    simulationModels::hasMacroConnector, dynawoParameters, reportNode);
         }
 
         @Override

@@ -43,6 +43,7 @@ public abstract class AbstractContextBuilder<T extends AbstractContextBuilder<T>
     protected BlackBoxModelSupplier blackBoxModelSupplier;
     protected List<BlackBoxModel> eventModels = Collections.emptyList();
     protected List<ParametersSet> dynamicModelsParameters = new ArrayList<>();
+    protected ParametersAdder parametersAdder;
     protected SimulationModels simulationModels;
     protected Map<OutputVariable.OutputType, List<OutputVariable>> outputVariables = Collections.emptyMap();
     protected FinalStepConfig finalStepConfig = null;
@@ -96,11 +97,12 @@ public abstract class AbstractContextBuilder<T extends AbstractContextBuilder<T>
 
     protected void setupMacroConnections() {
         VersionableHandler.getInstance().setCurrentVersion(dynawoVersion);
-        simulationModels = SimulationModels.createFrom(blackBoxModelSupplier, dynamicModels, eventModels, dynamicModelsParameters::add,
+        parametersAdder = new ParametersAdder(dynawoParameters, dynamicModelsParameters::add);
+        simulationModels = SimulationModels.createFrom(blackBoxModelSupplier, dynamicModels, eventModels, parametersAdder,
                 dynawoParameters, reportNode);
         if (!finalStepDynamicModels.isEmpty()) {
             finalStepModels = FinalStepModels.createFrom(blackBoxModelSupplier, simulationModels, finalStepDynamicModels,
-                    dynamicModelsParameters::add, reportNode);
+                    parametersAdder, reportNode);
         }
     }
 
