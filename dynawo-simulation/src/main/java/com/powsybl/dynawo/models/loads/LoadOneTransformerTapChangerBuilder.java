@@ -22,14 +22,6 @@ public class LoadOneTransformerTapChangerBuilder extends AbstractLoadModelBuilde
     public static final String CATEGORY = "LOAD_ONE_TRANSFORMER_TAP_CHANGER";
     private static final ModelConfigs MODEL_CONFIGS = ModelConfigsHandler.getInstance().getModelConfigs(CATEGORY);
 
-    public static LoadOneTransformerTapChangerBuilder of(Network network) {
-        return of(network, ReportNode.NO_OP);
-    }
-
-    public static LoadOneTransformerTapChangerBuilder of(Network network, ReportNode reportNode) {
-        return new LoadOneTransformerTapChangerBuilder(network, MODEL_CONFIGS.getDefaultModelConfig(), reportNode);
-    }
-
     public static LoadOneTransformerTapChangerBuilder of(Network network, String modelName) {
         return of(network, modelName, ReportNode.NO_OP);
     }
@@ -37,10 +29,6 @@ public class LoadOneTransformerTapChangerBuilder extends AbstractLoadModelBuilde
     public static LoadOneTransformerTapChangerBuilder of(Network network, String modelName, ReportNode reportNode) {
         ModelConfig modelConfig = MODEL_CONFIGS.getModelConfig(modelName, reportNode);
         return modelConfig != null ? new LoadOneTransformerTapChangerBuilder(network, modelConfig, reportNode) : null;
-    }
-
-    public static ModelInfo getDefaultModelInfo() {
-        return MODEL_CONFIGS.getDefaultModelConfig();
     }
 
     public static Collection<ModelInfo> getSupportedModelInfos() {
