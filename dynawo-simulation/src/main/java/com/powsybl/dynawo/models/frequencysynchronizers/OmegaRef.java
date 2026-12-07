@@ -37,6 +37,8 @@ import static com.powsybl.dynawo.parameters.ParameterType.INT;
 public class OmegaRef extends AbstractFrequencySynchronizer {
 
     private static final ModelConfig MODEL_CONFIG = new ModelConfig("DYNModelOmegaRef");
+    private static final String MAX_PARAMETER = "omegaRefMax";
+    private static final String MIN_PARAMETER = "omegaRefMin";
 
     private final DynawoSimulationParameters dynawoParameters;
 
@@ -48,7 +50,7 @@ public class OmegaRef extends AbstractFrequencySynchronizer {
 
     @Override
     public void createDynamicModelParameters(ParametersAdder parametersAdder) {
-        ParametersSet paramSet = parametersAdder.addParametersSet(getParameterSetId());
+        ParametersSet paramSet = parametersAdder.addParametersSet(getParameterSetId(), MAX_PARAMETER, MIN_PARAMETER);
         // The dynamic models are declared in the DYD following the order of dynamic models' supplier.
         // The OmegaRef parameters index the weight of each generator according to that declaration order.
         int index = 0;
