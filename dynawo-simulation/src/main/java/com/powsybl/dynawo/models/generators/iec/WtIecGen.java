@@ -18,7 +18,7 @@ import java.util.List;
  */
 public class WtIecGen extends AbstractIecGen {
 
-    private static final String TERMINAL_VAR_NAME = " WPP_terminal";
+    private static final String TERMINAL_VAR_NAME = "WT_terminal";
     private static final VarMapping STATE = new VarMapping("WT_wT4Injector_state", "state");
 
     protected WtIecGen(Generator generator, String parameterSetId, ModelConfig modelConfig, MeasurementType measurementType) {

@@ -18,7 +18,7 @@ import java.util.List;
  */
 public class WppIecGen extends AbstractIecGen {
 
-    private static final String TERMINAL_VAR_NAME = " WPP_terminal";
+    private static final String TERMINAL_VAR_NAME = "WPP_terminal";
     private final String iecPrefix;
 
     protected WppIecGen(Generator generator, String parameterSetId, ModelConfig modelConfig, MeasurementType measurementType, String iecPrefix) {
