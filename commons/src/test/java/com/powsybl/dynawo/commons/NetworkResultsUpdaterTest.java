@@ -11,6 +11,7 @@ import com.powsybl.iidm.network.*;
 import com.powsybl.iidm.network.regulation.RegulationMode;
 import com.powsybl.iidm.network.regulation.VoltageRegulation;
 import com.powsybl.iidm.network.test.BoundaryLineNetworkFactory;
+import com.powsybl.iidm.network.test.EurostagTutorialExample1Factory;
 import com.powsybl.iidm.network.test.FourSubstationsNodeBreakerFactory;
 import com.powsybl.iidm.network.test.ThreeWindingsTransformerNetworkFactory;
 import com.powsybl.iidm.serde.ExportOptions;
@@ -19,9 +20,11 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.time.ZonedDateTime;
 import java.util.List;
 import java.util.Set;
 
+import static com.powsybl.commons.test.ComparisonUtils.assertTxtEquals;
 import static com.powsybl.commons.test.ComparisonUtils.assertXmlEquals;
 
 /**
@@ -104,6 +107,23 @@ class NetworkResultsUpdaterTest extends AbstractDynawoCommonsTest {
         NetworkResultsUpdater.update(actual, updated, false);
         assertXmlEquals(getExpectedNetworkInputStream(expected),
                 getActualNetworkInputStream(actual));
+    }
+
+    @Test
+    void testDisconnectMergeLoad() throws IOException {
+        Network updated = EurostagTutorialExample1Factory.createWithLFResults();
+        Network actual = EurostagTutorialExample1Factory.create();
+        actual.setCaseDate(ZonedDateTime.parse("2013-01-15T18:45:00.000+01:00"));
+
+        Terminal loadTerminal = updated.getLoad("LOAD").getTerminal();
+        loadTerminal.disconnect();
+        loadTerminal.setP(0);
+        loadTerminal.setQ(0);
+        Network expected = NetworkSerDe.copy(updated);
+        expected.getTwoWindingsTransformer("NHV2_NLOAD").getRatioTapChanger().setSolvedTapPosition(1);
+
+        NetworkResultsUpdater.update(actual, LoadsMerger.mergeLoads(updated), true);
+        assertTxtEquals(getExpectedNetworkInputStream(expected), getActualNetworkInputStream(actual));
     }
 
     @Test

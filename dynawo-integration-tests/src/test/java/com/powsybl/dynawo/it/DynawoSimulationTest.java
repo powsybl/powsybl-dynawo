@@ -433,6 +433,59 @@ class DynawoSimulationTest extends AbstractDynawoTest {
         checkTimeLineEvent(timeLine.get(12), 10, "_BUS____1-BUS____5-1_AC", "LINE : opening on side 2");
     }
 
+    @Test
+    void testIEEE14DisconnectMergeLoads() {
+        Network network = Network.read(new ResourceDataSource("IEEE14", new ResourceSet("/ieee14", "IEEE14.iidm")));
+        network.getVoltageLevel("_BUS___14_VL").newLoad()
+                .setId("_LOAD__14_2_EC")
+                .setBus("_BUS___14_TN")
+                .setConnectableBus("_BUS___14_TN")
+                .setP0(15.0)
+                .setQ0(5.0)
+                .add();
+        network.getLoad("_LOAD__14_2_EC").getTerminal().setP(1.1).setQ(1.0);
+
+        GroovyDynamicModelsSupplier dynamicModelsSupplier = new GroovyDynamicModelsSupplier(
+                getResourceAsStream("/ieee14/mergeloads/dynamicModels.groovy"),
+                GroovyExtension.find(DynamicModelGroovyExtension.class, DynawoSimulationProvider.NAME));
+        GroovyEventModelsSupplier eventModelsSupplier = new GroovyEventModelsSupplier(
+                getResourceAsStream("/ieee14/mergeloads/eventModels.groovy"),
+                GroovyExtension.find(EventModelGroovyExtension.class, DynawoSimulationProvider.NAME));
+
+        dynawoSimulationParameters.setModelsParameters(getResourceAsStream("/ieee14/models.par"))
+                .setNetworkParameters(getResourceAsStream("/ieee14/network.par"), "8")
+                .setSolverParameters(getResourceAsStream("/ieee14/solvers.par"), "2")
+                .setSolverType(DynawoSimulationParameters.SolverType.IDA)
+                .setTimelineExportMode(ExportMode.XML)
+                .setMergeLoads(true);
+
+        DynamicSimulationRunParameters runParameters = new DynamicSimulationRunParameters()
+                .setComputationManager(computationManager)
+                .setParameters(parameters)
+                .setEventModelsSupplier(eventModelsSupplier);
+
+        DynamicSimulationResult result = provider.run(network, VariantManagerConstants.INITIAL_VARIANT_ID,
+                dynamicModelsSupplier, runParameters).join();
+
+        assertEquals(DynamicSimulationResult.Status.SUCCESS, result.getStatus());
+        List<TimelineEvent> timeLine = result.getTimeLine();
+        checkTimeLineEvent(timeLine.get(2), 1, "_LOAD__12_EC", "LOAD : disconnecting");
+        checkTimeLineEvent(timeLine.get(11), 2, "merged_load_._BUS___14_TN.pppq", "LOAD : disconnecting");
+
+        assertThat(network.getLoad("_LOAD__12_EC").getTerminal())
+                .hasFieldOrPropertyWithValue("p", 0.0)
+                .hasFieldOrPropertyWithValue("q", 0.0)
+                .hasFieldOrPropertyWithValue("connected", false);
+        assertThat(network.getLoad("_LOAD__14_EC").getTerminal())
+                .hasFieldOrPropertyWithValue("p", 0.0)
+                .hasFieldOrPropertyWithValue("q", 0.0)
+                .hasFieldOrPropertyWithValue("connected", false);
+        assertThat(network.getLoad("_LOAD__14_2_EC").getTerminal())
+                .hasFieldOrPropertyWithValue("p", 0.0)
+                .hasFieldOrPropertyWithValue("q", 0.0)
+                .hasFieldOrPropertyWithValue("connected", false);
+    }
+
     private Supplier<DynamicSimulationResult> setupIEEE14Simulation() {
         return setupIEEE14Simulation(NO_OP);
     }

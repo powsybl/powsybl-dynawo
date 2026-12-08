@@ -7,7 +7,6 @@
  */
 package com.powsybl.dynawo.commons;
 
-import com.powsybl.commons.PowsyblException;
 import com.powsybl.dynawo.commons.loadmerge.LoadPowersSigns;
 import com.powsybl.dynawo.commons.loadmerge.LoadsMerger;
 import com.powsybl.iidm.network.*;
@@ -188,9 +187,12 @@ public final class NetworkResultsUpdater {
         LoadsMerger.getLoadTerminalsByPowersSigns(busTarget).forEach((loadPowersSigns, loadTerminalsGroup) -> {
             Terminal mergedLoadTerminal = mergedLoadsTerminals.get(loadPowersSigns);
             if (mergedLoadTerminal == null) {
-                throw new PowsyblException("Missing merged load in bus " + busTarget.getId());
-            }
-            if (loadTerminalsGroup.size() == 1) {
+                loadTerminalsGroup.forEach(terminal -> {
+                    terminal.setP(0);
+                    terminal.setQ(0);
+                    terminal.disconnect();
+                });
+            } else if (loadTerminalsGroup.size() == 1) {
                 update(loadTerminalsGroup.getFirst(), mergedLoadTerminal);
             } else {
                 double groupP = loadTerminalsGroup.stream().mapToDouble(Terminal::getP).sum();
