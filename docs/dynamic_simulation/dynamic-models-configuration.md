@@ -82,7 +82,7 @@ LoadAlphaBeta {
 #### HVDC
 
 In addition to regular equipment attribute HVDC have the specific attributes:
-- 'danglingSide': set the dangling side on dangling HVDC models
+- `danglingSide`: set the dangling side on dangling HVDC models
 - `inverted`: it forces the HVDC orientation (`true` to invert, `false` to use the normal orientation); when omitted, the orientation is inferred from the converter mode.
 
 ```groovy
