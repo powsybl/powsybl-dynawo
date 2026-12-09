@@ -86,11 +86,6 @@ public class GridFormingConverter extends AbstractEquipmentBlackBoxModel<Generat
     }
 
     @Override
-    public String getUPuVarName() {
-        return "converter_UPu";
-    }
-
-    @Override
     public List<VarConnection> getOmegaRefVarConnections() {
         VersionableHandler versionableHandler = VersionableHandler.getInstance();
         return List.of(
@@ -98,6 +93,11 @@ public class GridFormingConverter extends AbstractEquipmentBlackBoxModel<Generat
                 new VarConnection(versionableHandler.getCurrentVariable(INDEXED_VARIABLE_VALUE, "omegaRef_grp"), getOmegaRefPuVarName()),
                 new VarConnection(versionableHandler.getCurrentVariable(INDEXED_VARIABLE, "running_grp"), getRunningVarName())
         );
+    }
+
+    @Override
+    public String getUPuVarName() {
+        return "converter_UPu";
     }
 
     @Override
