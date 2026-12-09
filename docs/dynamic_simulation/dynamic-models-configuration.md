@@ -79,6 +79,66 @@ LoadAlphaBeta {
 ]
 ```
 
+#### HVDC
+
+In addition to regular equipment attribute HVDC have the specific attributes:
+- `danglingSide`: set the dangling side on dangling HVDC models
+- `inverted`: it forces the HVDC orientation (`true` to invert, `false` to use the normal orientation); when omitted, the orientation is inferred from the converter mode.
+
+```groovy
+import com.powsybl.iidm.network.TwoSides
+
+HvdcPV {
+    staticId "L"
+    parameterSetId "HVDC"
+    inverted true
+}
+
+HvdcPVDangling {
+  staticId "L"
+  parameterSetId "HVDC"
+  danglingSide TwoSides.ONE
+}
+```
+**Json configuration:**
+```json
+[
+  {
+    "model":"HvdcPV",
+    "group": "HVDC",
+    "properties":[
+      {
+        "name":"staticId",
+        "value":"L",
+        "type":"STRING"
+      },
+      {
+        "name":"inverted",
+        "value":"true",
+        "type":"BOOLEAN"
+      }
+    ]
+  },
+  {
+    "model":"HvdcPVDangling",
+    "group": "HVDC",
+    "groupType": "PREFIX",
+    "properties":[
+      {
+        "name":"staticId",
+        "value":"L",
+        "type":"STRING"
+      },
+      {
+        "name":"inverted",
+        "value":"ONE",
+        "type":"TWO_SIDES"
+      }
+    ]
+  }
+]
+```
+
 ### Automation system models
 Dynamic models representing an automation system without network representation.
 The `dynamicModelId` have to be set explicitly.
