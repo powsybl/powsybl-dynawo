@@ -283,6 +283,24 @@ class DynawoModelsSupplierTest {
         }
     }
 
+    @Test
+    void testMultipleModelsNotFound() throws IOException {
+        Network network = EurostagTutorialExample1Factory.create();
+        DynamicMultipleModelsConfig multipleConfig = new DynamicMultipleModelsConfig("WrongResolverName", IdentifiableType.BUS);
+        DynamicModelConfigs configs = new DynamicModelConfigs(List.of(), List.of(), List.of(multipleConfig));
+        DynawoModelsSupplier supplier = new DynawoModelsSupplier(configs);
+        ReportNode reportNode = createReportNode();
+        List<DynamicModel> models = supplier.get(network, reportNode);
+        assertTrue(models.isEmpty());
+        String expectedReport = """
+                + Supplier test
+                   + Dynawo Dynamic Models Supplier
+                      + Multiple models configuration resolving
+                         Model resolver WrongResolverName not found, models using this resolver will be skipped
+                """;
+        assertReport(expectedReport, reportNode);
+    }
+
     private static List<DynamicModelConfig> getModelConfigs() {
         return List.of(
                 new DynamicModelConfig("GeneratorPQ", "DM_", SetGroupType.PREFIX, List.of(
