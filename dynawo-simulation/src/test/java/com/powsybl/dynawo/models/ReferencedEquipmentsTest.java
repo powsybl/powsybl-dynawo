@@ -132,9 +132,8 @@ class ReferencedEquipmentsTest {
         Identifiable<?> measuredBranch = network.getLine("NHV1_NHV2_1");
         Identifiable<?> controlledBranch = tfo;
 
-        assertTrue(model.hasReferencedEquipments(equipmentSet(measuredBranch, controlledBranch)));
-        assertFalse(model.hasReferencedEquipments(equipmentSet(measuredBranch)));
-        assertFalse(model.hasReferencedEquipments(equipmentSet(controlledBranch)));
+        assertTrue(model.hasReferencedEquipments(equipmentSet(measuredBranch)));
+        assertTrue(model.hasReferencedEquipments(equipmentSet(controlledBranch)));
     }
 
     @Test
@@ -151,10 +150,9 @@ class ReferencedEquipmentsTest {
         Identifiable<?> measuredBranch2 = network.getLine("NHV1_NHV2_2");
         Identifiable<?> controlledBranch = tfo;
 
-        assertTrue(model.hasReferencedEquipments(equipmentSet(measuredBranch1, measuredBranch2, controlledBranch)));
-        assertFalse(model.hasReferencedEquipments(equipmentSet(measuredBranch1, controlledBranch)));
-        assertFalse(model.hasReferencedEquipments(equipmentSet(measuredBranch2, controlledBranch)));
-        assertFalse(model.hasReferencedEquipments(equipmentSet(measuredBranch1, measuredBranch2)));
+        assertTrue(model.hasReferencedEquipments(equipmentSet(measuredBranch1)));
+        assertTrue(model.hasReferencedEquipments(equipmentSet(measuredBranch2)));
+        assertTrue(model.hasReferencedEquipments(equipmentSet(controlledBranch)));
     }
 
     @Test

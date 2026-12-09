@@ -61,7 +61,7 @@ public class DynamicTwoLevelOverloadManagementSystem extends DynamicOverloadMana
 
     @Override
     public boolean hasReferencedEquipments(Set<Identifiable<?>> equipments) {
-        return super.hasReferencedEquipments(equipments) && equipments.contains(secondMeasuredBranch);
+        return super.hasReferencedEquipments(equipments) || equipments.contains(secondMeasuredBranch);
     }
 
     private List<VarConnection> getVarConnectionsWithFirstMeasuredBranch(BranchModel connected) {

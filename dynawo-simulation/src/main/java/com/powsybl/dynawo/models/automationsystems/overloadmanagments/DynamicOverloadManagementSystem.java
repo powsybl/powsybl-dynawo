@@ -58,7 +58,7 @@ public class DynamicOverloadManagementSystem extends AbstractPureDynamicBlackBox
 
     @Override
     public boolean hasReferencedEquipments(Set<Identifiable<?>> equipments) {
-        return equipments.contains(measuredBranch) && equipments.contains(controlledBranch);
+        return equipments.contains(measuredBranch) || equipments.contains(controlledBranch);
     }
 
     private List<VarConnection> getVarConnectionsWithMeasuredBranch(BranchModel connected) {
