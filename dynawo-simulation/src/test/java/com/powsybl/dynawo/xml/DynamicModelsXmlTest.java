@@ -33,7 +33,7 @@ class DynamicModelsXmlTest extends DynawoTestUtil {
     @Test
     void writeDynamicModelWithLoadsAndOnlyOneAlphaBetaGenerator() throws SAXException, IOException {
         dynamicModels.clear();
-        dynamicModels.add(BaseGeneratorBuilder.of(network)
+        dynamicModels.add(BaseGeneratorBuilder.of(network, "GeneratorAlphaBeta")
                 .staticId("GEN6")
                 .parameterSetId("GF")
                 .build());
