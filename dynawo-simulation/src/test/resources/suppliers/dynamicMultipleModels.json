@@ -1,0 +1,8 @@
+{
+  "multipleModels": [
+    {
+      "resolverName": "TestGeographicalTags",
+      "identifiableType": "GENERATOR"
+    }
+  ]
+}
