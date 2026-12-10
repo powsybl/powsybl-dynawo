@@ -105,7 +105,7 @@ class DynamicModelsSupplierTest extends AbstractModelSupplierTest {
         checkReportNode("""
                 + DSL tests
                    + Groovy Dynamic Models Supplier
-                      Model GeneratorSynchronousThreeWindingsPmConstExcIeeeAc1a version 1.6.0 is too low for the current Dynawo version 1.7.0 (Renamed GeneratorSynchronousThreeWindingsPmConstExAc1)
+                      Model GeneratorSynchronousThreeWindingsPmConstExcIeeeAc1a version 1.6.0 is too low for the current Dynawo version 1.8.0 (Renamed GeneratorSynchronousThreeWindingsPmConstExAc1)
                 """);
     }
 
@@ -146,8 +146,8 @@ class DynamicModelsSupplierTest extends AbstractModelSupplierTest {
                 Arguments.of("/dynamicModels/infiniteBus.groovy", InfiniteBus.class, HvdcTestNetwork.createVsc(), "B1", "b", "InfiniteBusWithVariations"),
                 Arguments.of("/dynamicModels/line.groovy", StandardLine.class,
                         EurostagTutorialExample1Factory.create(), "NHV1_NHV2_1", "LINE", "Line"),
-                Arguments.of("/dynamicModels/genFictitious.groovy", BaseGenerator.class,
-                        EurostagTutorialExample1Factory.create(), "GEN", "GF", "GeneratorFictitious"),
+                Arguments.of("/dynamicModels/genAlphaBeta.groovy", BaseGenerator.class,
+                        EurostagTutorialExample1Factory.create(), "GEN", "GF", "GeneratorAlphaBeta"),
                 Arguments.of("/dynamicModels/gen.groovy", SynchronousGenerator.class,
                         EurostagTutorialExample1Factory.create(), "GEN", "GSFWPR", "GeneratorSynchronousThreeWindings"),
                 Arguments.of("/dynamicModels/genControllable.groovy", SynchronousGeneratorControllable.class,
@@ -161,8 +161,6 @@ class DynamicModelsSupplierTest extends AbstractModelSupplierTest {
                 Arguments.of("/dynamicModels/svarc.groovy", BaseStaticVarCompensator.class, SvcTestCaseFactory.create(), "SVC2", "svarc", "StaticVarCompensatorPV"),
                 Arguments.of("/dynamicModels/wecc.groovy", WeccGen.class,
                         EurostagTutorialExample1Factory.create(), "GEN", "Wind", "WT4BWeccCurrentSource"),
-                Arguments.of("/dynamicModels/weccSynchro.groovy", SynchronizedWeccGen.class,
-                        EurostagTutorialExample1Factory.create(), "GEN", "Wind", "WTG4AWeccCurrentSource"),
                 Arguments.of("/dynamicModels/gridFormingConverter.groovy", GridFormingConverter.class,
                         EurostagTutorialExample1Factory.create(), "GEN", "GF", "GridFormingConverterMatchingControl"),
                 Arguments.of("/dynamicModels/genAltIds.groovy", SynchronousGenerator.class,

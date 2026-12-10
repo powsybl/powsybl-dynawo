@@ -73,7 +73,7 @@ class DynamicModelContextTest {
                 .staticId(duplicatedId)
                 .parameterSetId("lab")
                 .build();
-        BlackBoxModel phaseShifter = TapChangerAutomationSystemBuilder.of(network)
+        BlackBoxModel phaseShifter = TapChangerAutomationSystemBuilder.of(network, "TapChangerAutomationSystem")
                 .dynamicModelId(duplicatedId)
                 .parameterSetId("tc")
                 .staticId("LOAD")
@@ -96,10 +96,10 @@ class DynamicModelContextTest {
                 .build();
         dynamicModels.add(bbm);
         Generator gen = network.getGenerator("GEN");
-        dynamicModels.add(BaseGeneratorBuilder.of(network)
+        dynamicModels.add(BaseGeneratorBuilder.of(network, "GeneratorAlphaBeta")
                 .equipment(gen)
                 .build());
-        dynamicModels.add(TapChangerAutomationSystemBuilder.of(network)
+        dynamicModels.add(TapChangerAutomationSystemBuilder.of(network, "TapChangerAutomationSystem")
                 .dynamicModelId("TAP_CHANGER_1")
                 .parameterSetId("tc")
                 .staticId("LOAD")
@@ -115,7 +115,7 @@ class DynamicModelContextTest {
         assertTrue(adder.createMacroConnectionsOrSkip(bbm, line, InjectionModel.class, l -> List.of()));
         // implementation exception
         e = assertThrows(PowsyblException.class, () -> adder.createMacroConnections(bbm, gen, LineModel.class, l -> List.of()));
-        assertEquals("LoadAlphaBeta LOAD requires a connection with a LineModel but dynamic model GeneratorFictitious GEN does not implement it", e.getMessage());
+        assertEquals("LoadAlphaBeta LOAD requires a connection with a LineModel but dynamic model GeneratorAlphaBeta GEN does not implement it", e.getMessage());
         // implementation log
         assertTrue(adder.createMacroConnectionsOrSkip(bbm, gen, LineModel.class, l -> List.of()));
         // pure dynamic implementation log

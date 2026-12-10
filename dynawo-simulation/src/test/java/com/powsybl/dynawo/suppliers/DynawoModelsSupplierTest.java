@@ -9,26 +9,30 @@ package com.powsybl.dynawo.suppliers;
 
 import com.google.auto.service.AutoService;
 import com.powsybl.commons.PowsyblException;
+import com.powsybl.commons.report.PowsyblCoreReportResourceBundle;
 import com.powsybl.commons.report.ReportNode;
+import com.powsybl.commons.test.PowsyblTestReportResourceBundle;
+import com.powsybl.commons.test.TestUtil;
 import com.powsybl.dynamicsimulation.DynamicModel;
 import com.powsybl.dynawo.builders.ModelConfigsHandler;
+import com.powsybl.dynawo.commons.PowsyblDynawoReportResourceBundle;
 import com.powsybl.dynawo.models.TransformerSide;
 import com.powsybl.dynawo.models.automationsystems.TapChangerAutomationSystemBuilder;
 import com.powsybl.dynawo.models.automationsystems.TapChangerBlockingAutomationSystemBuilder;
 import com.powsybl.dynawo.models.generators.SynchronizedGeneratorBuilder;
+import com.powsybl.dynawo.models.generators.SynchronousGeneratorBuilder;
 import com.powsybl.dynawo.suppliers.dynamicmodels.*;
-import com.powsybl.iidm.network.Network;
+import com.powsybl.iidm.network.*;
 import com.powsybl.iidm.network.test.EurostagTutorialExample1Factory;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.StringWriter;
 import java.net.URISyntaxException;
 import java.nio.file.Path;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
+import java.util.function.Function;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
@@ -48,19 +52,19 @@ class DynawoModelsSupplierTest {
                 .staticId("GEN")
                 .parameterSetId("DM_GEN")
                 .build();
-        DynamicModel tc = TapChangerAutomationSystemBuilder.of(network)
+        DynamicModel tc = TapChangerAutomationSystemBuilder.of(network, "TapChangerAutomationSystem")
                 .dynamicModelId("TC")
                 .parameterSetId("tc_par")
                 .staticId("LOAD")
                 .side(TransformerSide.LOW_VOLTAGE)
                 .build();
-        DynamicModel tcb = TapChangerBlockingAutomationSystemBuilder.of(network)
+        DynamicModel tcb = TapChangerBlockingAutomationSystemBuilder.of(network, "TapChangerBlockingAutomationSystem")
                 .dynamicModelId("TCB1")
                 .parameterSetId("tcb_par")
                 .transformers("NGEN_NHV1", "NHV2_NLOAD")
                 .uMeasurements(new Collection[]{List.of("OldNGen", "NGEN"), List.of("NHV1", "NHV2")})
                 .build();
-        DynamicModel tcb2 = TapChangerBlockingAutomationSystemBuilder.of(network)
+        DynamicModel tcb2 = TapChangerBlockingAutomationSystemBuilder.of(network, "TapChangerBlockingAutomationSystem")
                 .dynamicModelId("TCB2")
                 .parameterSetId("tcb_par")
                 .transformers("NGEN_NHV2")
@@ -103,6 +107,33 @@ class DynawoModelsSupplierTest {
                     gen -> assertThat(gen).usingRecursiveComparison().isEqualTo(getGenConfig()));
             assertThat(configs.dynamicAlternativeModelsConfiglist()).hasSize(1).satisfiesExactly(
                     gen -> assertThat(gen).usingRecursiveComparison().isEqualTo(getAlternativeModelGenConfig()));
+            assertThat(configs.dynamicMultipleModelsConfigList()).isEmpty();
+        }
+    }
+
+    @Test
+    void testMultipleModelsDeserializer() throws IOException {
+        String json = """
+                {
+                  "multipleModels": [
+                    {
+                      "resolverName": "TestGeographicalTags",
+                      "identifiableType": "GENERATOR"
+                    }
+                  ]
+                }
+                """;
+        DynawoSupplierJsonDeserializer deserializer = new DynawoSupplierJsonDeserializer();
+        try (InputStream is = new java.io.ByteArrayInputStream(json.getBytes(java.nio.charset.StandardCharsets.UTF_8))) {
+            DynamicModelConfigs configs = deserializer.deserialize(is);
+            assertTrue(configs.dynamicModelConfigList().isEmpty());
+            assertTrue(configs.dynamicAlternativeModelsConfiglist().isEmpty());
+            assertThat(configs.dynamicMultipleModelsConfigList()).hasSize(1).satisfiesExactly(
+                    m -> {
+                        assertEquals("TestGeographicalTags", m.modelResolverName());
+                        assertEquals(IdentifiableType.GENERATOR, m.identifiableType());
+                    }
+            );
         }
     }
 
@@ -122,10 +153,11 @@ class DynawoModelsSupplierTest {
     }
 
     @Test
-    void testAlternativeModels() {
+    void testAlternativeModels() throws IOException {
         Network network = EurostagTutorialExample1Factory.createWithLFResults();
+        ReportNode reportNode = createReportNode();
         DynamicModelConfigs configs = new DynamicModelConfigs(Collections.emptyList(), List.of(getAlternativeModelGenConfig()));
-        List<DynamicModel> models = new DynawoModelsSupplier(configs).get(network, ReportNode.NO_OP);
+        List<DynamicModel> models = new DynawoModelsSupplier(configs).get(network, reportNode);
 
         DynamicModel gen = SynchronizedGeneratorBuilder.of(network, "GeneratorPV")
                 .staticId("GEN")
@@ -133,6 +165,15 @@ class DynawoModelsSupplierTest {
                 .build();
         assertThat(models).hasSize(1).satisfiesExactly(
                 g -> assertThat(g).usingRecursiveComparison().isEqualTo(gen));
+
+        String expectedReport = """
+                + Supplier test
+                   + Dynawo Dynamic Models Supplier
+                      + Alternative models configuration resolving
+                         Controllable model GeneratorPV selected
+                      Model GeneratorPV GEN instantiation OK
+                """;
+        assertReport(expectedReport, reportNode);
     }
 
     @Test
@@ -162,7 +203,7 @@ class DynawoModelsSupplierTest {
     void testAlternativeModelNotFound() {
         Network network = EurostagTutorialExample1Factory.createWithLFResults();
         List<AlternativeModelConfig> genConfig = List.of(
-                new AlternativeModelConfig("GeneratorFictitious", "GF_"),
+                new AlternativeModelConfig("GeneratorAlphaBeta", "GF_"),
                 new AlternativeModelConfig("GeneratorPVFixed", "GPVF_")
         );
         DynamicAlternativeModelsConfig altModelGen = new DynamicAlternativeModelsConfig(
@@ -179,6 +220,85 @@ class DynawoModelsSupplierTest {
         List<DynamicModel> models = new DynawoModelsSupplier(configs).get(network, ReportNode.NO_OP);
 
         assertThat(models).isEmpty();
+    }
+
+    @Test
+    void testMultipleModels() throws IOException {
+        Network network = EurostagTutorialExample1Factory.createWithMultipleConnectedComponents();
+        ReportNode reportNode = createReportNode();
+        DynamicModelConfig modelConfig = new DynamicModelConfig("GeneratorPQ", "GPQ", List.of(
+                new PropertyBuilder()
+                        .name("staticId")
+                        .value("GEN3")
+                        .type(PropertyType.STRING)
+                        .build()
+        ));
+        DynamicMultipleModelsConfig mm = new DynamicMultipleModelsConfig("TestGeographicalTags", IdentifiableType.GENERATOR);
+        DynamicModelConfigs configs = new DynamicModelConfigs(List.of(modelConfig), Collections.emptyList(), List.of(mm));
+        List<DynamicModel> models = new DynawoModelsSupplier(configs).get(network, reportNode);
+
+        DynamicModel specifiedGen = SynchronizedGeneratorBuilder.of(network, "GeneratorPQ")
+                .staticId("GEN3")
+                .parameterSetId("GPQ")
+                .build();
+        DynamicModel gen1 = SynchronousGeneratorBuilder.of(network, "GeneratorSynchronousFourWindings")
+                .staticId("GEN")
+                .parameterSetId("GFW")
+                .build();
+        DynamicModel gen2 = SynchronizedGeneratorBuilder.of(network, "GeneratorPV")
+                .staticId("GEN2")
+                .parameterSetId("GPV")
+                .build();
+        assertThat(models).hasSize(3).satisfiesExactly(
+                g -> assertThat(g).usingRecursiveComparison().isEqualTo(specifiedGen),
+                g1 -> assertThat(g1).usingRecursiveComparison().isEqualTo(gen1),
+                g2 -> assertThat(g2).usingRecursiveComparison().isEqualTo(gen2));
+
+        String expectedReport = """
+                + Supplier test
+                   + Dynawo Dynamic Models Supplier
+                      + Multiple models configuration resolving
+                         + Test geographical tags
+                            Injection GEN has geographical tag: resolved to GeneratorSynchronousFourWindings
+                            Injection GEN2 has no geographical tags: resolved to GeneratorPV
+                      Model GeneratorPQ GEN3 instantiation OK
+                      Model GeneratorSynchronousFourWindings GEN instantiation OK
+                      Model GeneratorPV GEN2 instantiation OK
+                """;
+        assertReport(expectedReport, reportNode);
+    }
+
+    @Test
+    void testMultipleModelsFromJson() throws IOException {
+        Network network = EurostagTutorialExample1Factory.create();
+        try (InputStream is = getClass().getResourceAsStream("/suppliers/dynamicMultipleModels.json")) {
+            List<DynamicModel> models = DynawoModelsSupplier.load(is).get(network);
+
+            DynamicModel gen1 = SynchronousGeneratorBuilder.of(network, "GeneratorSynchronousFourWindings")
+                    .staticId("GEN")
+                    .parameterSetId("GFW")
+                    .build();
+            assertThat(models).hasSize(1).satisfiesExactlyInAnyOrder(
+                    dm -> assertThat(dm).usingRecursiveComparison().isEqualTo(gen1));
+        }
+    }
+
+    @Test
+    void testMultipleModelsNotFound() throws IOException {
+        Network network = EurostagTutorialExample1Factory.create();
+        DynamicMultipleModelsConfig multipleConfig = new DynamicMultipleModelsConfig("WrongResolverName", IdentifiableType.BUS);
+        DynamicModelConfigs configs = new DynamicModelConfigs(List.of(), List.of(), List.of(multipleConfig));
+        DynawoModelsSupplier supplier = new DynawoModelsSupplier(configs);
+        ReportNode reportNode = createReportNode();
+        List<DynamicModel> models = supplier.get(network, reportNode);
+        assertTrue(models.isEmpty());
+        String expectedReport = """
+                + Supplier test
+                   + Dynawo Dynamic Models Supplier
+                      + Multiple models configuration resolving
+                         Model resolver WrongResolverName not found, models using this resolver will be skipped
+                """;
+        assertReport(expectedReport, reportNode);
     }
 
     private static List<DynamicModelConfig> getModelConfigs() {
@@ -284,6 +404,23 @@ class DynawoModelsSupplierTest {
                         .build()));
     }
 
+    private ReportNode createReportNode() {
+        return ReportNode.newRootReportNode()
+                .withStrictMode(false)
+                .withLocale(Locale.US)
+                .withResourceBundles(PowsyblCoreReportResourceBundle.BASE_NAME,
+                        PowsyblDynawoReportResourceBundle.BASE_NAME,
+                        PowsyblTestReportResourceBundle.TEST_BASE_NAME)
+                .withMessageTemplate("supplierTest")
+                .build();
+    }
+
+    private void assertReport(String expectedReport, ReportNode reportNode) throws IOException {
+        StringWriter sw = new StringWriter();
+        reportNode.print(sw);
+        assertEquals(expectedReport, TestUtil.normalizeLineSeparator(sw.toString()));
+    }
+
     @AutoService(ModelResolver.class)
     public static class ControllableModelResolver implements ModelResolver {
 
@@ -303,7 +440,53 @@ class DynawoModelsSupplierTest {
             if (config == null) {
                 return null;
             }
+            reportNode.newReportNode().withMessageTemplate("Controllable model %s selected".formatted(config.model())).add();
             return new DynamicModelConfig(config.model(), config.group(), groupType, properties);
         }
     }
+
+    @AutoService(MultipleModelsResolver.class)
+    public static class TestGeographicalTags implements MultipleModelsResolver {
+
+        @Override
+        public String getName() {
+            return "TestGeographicalTags";
+        }
+
+        @Override
+        public Function<Identifiable<?>, DynamicModelConfig> getMultipleModelsFunction(ReportNode reportNode) {
+            ReportNode multipleModelsReportNode = reportNode.newReportNode()
+                    .withMessageTemplate("Test geographical tags")
+                    .add();
+            return identifiable -> resolve(identifiable, multipleModelsReportNode);
+        }
+
+        private DynamicModelConfig resolve(Identifiable<?> identifiable, ReportNode reportNode) {
+            if (identifiable instanceof Generator g) {
+                if (g.getTerminal().getVoltageLevel().getNullableSubstation().getGeographicalTags().isEmpty()) {
+                    reportNode.newReportNode()
+                            .withMessageTemplate("Injection %s has no geographical tags: resolved to GeneratorPV".formatted(g.getId()))
+                            .add();
+                    return new DynamicModelConfig("GeneratorPV", "GPV",
+                            List.of(new PropertyBuilder()
+                                    .name("staticId")
+                                    .value(g.getId())
+                                    .type(PropertyType.STRING)
+                                    .build()));
+                } else {
+                    reportNode.newReportNode()
+                            .withMessageTemplate("Injection %s has geographical tag: resolved to GeneratorSynchronousFourWindings".formatted(g.getId()))
+                            .add();
+                    return new DynamicModelConfig("GeneratorSynchronousFourWindings", "GFW",
+                            List.of(new PropertyBuilder()
+                                    .name("staticId")
+                                    .value(g.getId())
+                                    .type(PropertyType.STRING)
+                                    .build()));
+                }
+            }
+            return null;
+        }
+    }
 }
+

@@ -26,14 +26,6 @@ public class UnderVoltageAutomationSystemBuilder extends AbstractAutomationSyste
 
     protected final BuilderEquipment<Generator> generator;
 
-    public static UnderVoltageAutomationSystemBuilder of(Network network) {
-        return of(network, ReportNode.NO_OP);
-    }
-
-    public static UnderVoltageAutomationSystemBuilder of(Network network, ReportNode reportNode) {
-        return new UnderVoltageAutomationSystemBuilder(network, MODEL_CONFIGS.getDefaultModelConfig(), reportNode);
-    }
-
     public static UnderVoltageAutomationSystemBuilder of(Network network, String modelName) {
         return of(network, modelName, ReportNode.NO_OP);
     }
@@ -41,10 +33,6 @@ public class UnderVoltageAutomationSystemBuilder extends AbstractAutomationSyste
     public static UnderVoltageAutomationSystemBuilder of(Network network, String modelName, ReportNode reportNode) {
         ModelConfig modelConfig = MODEL_CONFIGS.getModelConfig(modelName, reportNode);
         return modelConfig != null ? new UnderVoltageAutomationSystemBuilder(network, modelConfig, reportNode) : null;
-    }
-
-    public static ModelInfo getDefaultModelInfo() {
-        return MODEL_CONFIGS.getDefaultModelConfig();
     }
 
     public static Collection<ModelInfo> getSupportedModelInfos() {
