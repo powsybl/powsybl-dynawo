@@ -34,9 +34,7 @@ import com.powsybl.dynawo.parameters.ParametersSet;
 import com.powsybl.dynawo.suppliers.dynamicmodels.DynawoModelsSupplier;
 import com.powsybl.dynawo.suppliers.events.DynawoEventModelsSupplier;
 import com.powsybl.dynawo.xml.ParametersXml;
-import com.powsybl.iidm.network.Network;
-import com.powsybl.iidm.network.TwoSides;
-import com.powsybl.iidm.network.VariantManagerConstants;
+import com.powsybl.iidm.network.*;
 import com.powsybl.iidm.network.test.EurostagTutorialExample1Factory;
 import com.powsybl.iidm.network.test.FourSubstationsNodeBreakerFactory;
 import com.powsybl.iidm.network.test.SvcTestCaseFactory;
@@ -477,6 +475,14 @@ class DynawoSimulationTest extends AbstractDynawoTest {
                 .setParameters(parameters)
                 .setEventModelsSupplier(eventModelsSupplier);
 
+        Terminal load12Terminal = network.getLoad("_LOAD__12_EC").getTerminal();
+        Terminal load14Terminal = network.getLoad("_LOAD__14_EC").getTerminal();
+        Terminal load142Terminal = network.getLoad("_LOAD__14_2_EC").getTerminal();
+
+        assertTrue(load12Terminal.isConnected());
+        assertTrue(load14Terminal.isConnected());
+        assertTrue(load142Terminal.isConnected());
+
         DynamicSimulationResult result = provider.run(network, VariantManagerConstants.INITIAL_VARIANT_ID,
                 dynamicModelsSupplier, runParameters).join();
 
@@ -485,15 +491,15 @@ class DynawoSimulationTest extends AbstractDynawoTest {
         checkTimeLineEvent(timeLine.get(2), 1, "_LOAD__12_EC", "LOAD : disconnecting");
         checkTimeLineEvent(timeLine.get(11), 2, "merged_load_._BUS___14_TN.pppq", "LOAD : disconnecting");
 
-        assertThat(network.getLoad("_LOAD__12_EC").getTerminal())
+        assertThat(load12Terminal)
                 .hasFieldOrPropertyWithValue("p", 0.0)
                 .hasFieldOrPropertyWithValue("q", 0.0)
                 .hasFieldOrPropertyWithValue("connected", false);
-        assertThat(network.getLoad("_LOAD__14_EC").getTerminal())
+        assertThat(load14Terminal)
                 .hasFieldOrPropertyWithValue("p", 0.0)
                 .hasFieldOrPropertyWithValue("q", 0.0)
                 .hasFieldOrPropertyWithValue("connected", false);
-        assertThat(network.getLoad("_LOAD__14_2_EC").getTerminal())
+        assertThat(load142Terminal)
                 .hasFieldOrPropertyWithValue("p", 0.0)
                 .hasFieldOrPropertyWithValue("q", 0.0)
                 .hasFieldOrPropertyWithValue("connected", false);
