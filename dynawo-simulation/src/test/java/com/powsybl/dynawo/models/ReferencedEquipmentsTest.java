@@ -60,7 +60,7 @@ class ReferencedEquipmentsTest {
 
     @Test
     void testEquipmentModel() {
-        BlackBoxModel model = BaseLoadBuilder.of(network)
+        BlackBoxModel model = BaseLoadBuilder.of(network, "LoadAlphaBeta")
                 .staticId("LOAD")
                 .build();
 
@@ -83,19 +83,19 @@ class ReferencedEquipmentsTest {
                 .setTapPosition(0)
                 .beginStep().setR(1.0).setX(2.0).setG(3.0).setB(4.0).setAlpha(5.0).setRho(6.0).endStep()
                 .add();
-        BlackBoxModel tapChanger = TapChangerAutomationSystemBuilder.of(network)
+        BlackBoxModel tapChanger = TapChangerAutomationSystemBuilder.of(network, "TapChangerAutomationSystem")
                 .dynamicModelId("tapChanger")
                 .staticId("LOAD")
                 .build();
-        BlackBoxModel underVoltage = UnderVoltageAutomationSystemBuilder.of(network)
+        BlackBoxModel underVoltage = UnderVoltageAutomationSystemBuilder.of(network, "UnderVoltage")
                 .dynamicModelId("underVoltage")
                 .generator("GEN")
                 .build();
-        BlackBoxModel phaseShifterI = PhaseShifterIAutomationSystemBuilder.of(network)
+        BlackBoxModel phaseShifterI = PhaseShifterIAutomationSystemBuilder.of(network, "PhaseShifterI")
                 .dynamicModelId("phaseShifterI")
                 .transformer("NGEN_NHV1")
                 .build();
-        BlackBoxModel phaseShifterP = PhaseShifterPAutomationSystemBuilder.of(network)
+        BlackBoxModel phaseShifterP = PhaseShifterPAutomationSystemBuilder.of(network, "PhaseShifterP")
                 .dynamicModelId("phaseShifterP")
                 .transformer("NGEN_NHV1")
                 .build();
@@ -108,7 +108,7 @@ class ReferencedEquipmentsTest {
 
     @Test
     void testTapChangerBlocking() {
-        BlackBoxModel model = TapChangerBlockingAutomationSystemBuilder.of(network)
+        BlackBoxModel model = TapChangerBlockingAutomationSystemBuilder.of(network, "TapChangerBlockingAutomationSystem")
                 .dynamicModelId("tapChangerBlocking")
                 .transformers("NGEN_NHV1", "LOAD")
                 .uMeasurements("NHV1")
@@ -123,7 +123,7 @@ class ReferencedEquipmentsTest {
 
     @Test
     void testOverloadManagement() {
-        BlackBoxModel model = DynamicOverloadManagementSystemBuilder.of(network)
+        BlackBoxModel model = DynamicOverloadManagementSystemBuilder.of(network, "OverloadManagementSystem")
                 .dynamicModelId("overloadManagement")
                 .iMeasurement("NHV1_NHV2_1")
                 .iMeasurementSide(TwoSides.ONE)
@@ -138,7 +138,7 @@ class ReferencedEquipmentsTest {
 
     @Test
     void testTwoLevelOverloadManagement() {
-        BlackBoxModel model = DynamicTwoLevelOverloadManagementSystemBuilder.of(network)
+        BlackBoxModel model = DynamicTwoLevelOverloadManagementSystemBuilder.of(network, "TwoLevelOverloadManagementSystem")
                 .dynamicModelId("twoLevelOverloadManagement")
                 .iMeasurement1("NHV1_NHV2_1")
                 .iMeasurement1Side(TwoSides.ONE)
@@ -161,14 +161,14 @@ class ReferencedEquipmentsTest {
                 .setTapPosition(0)
                 .beginStep().setR(1.0).setX(2.0).setG(3.0).setB(4.0).setAlpha(5.0).setRho(6.0).endStep()
                 .add();
-        BlackBoxModel phaseShifter = PhaseShifterIAutomationSystemBuilder.of(network)
+        BlackBoxModel phaseShifter = PhaseShifterIAutomationSystemBuilder.of(network, "PhaseShifterI")
                 .dynamicModelId("phaseShifter")
                 .transformer("NGEN_NHV1")
                 .build();
-        BlackBoxModel transformer = TransformerFixedRatioBuilder.of(network)
+        BlackBoxModel transformer = TransformerFixedRatioBuilder.of(network, "TransformerFixedRatio")
                 .staticId("NGEN_NHV1")
                 .build();
-        BlackBoxModel model = PhaseShifterBlockingIAutomationSystemBuilder.of(network)
+        BlackBoxModel model = PhaseShifterBlockingIAutomationSystemBuilder.of(network, "PhaseShifterBlockingI")
                 .dynamicModelId("phaseShifterBlocking")
                 .phaseShifterId("phaseShifter")
                 .build();
