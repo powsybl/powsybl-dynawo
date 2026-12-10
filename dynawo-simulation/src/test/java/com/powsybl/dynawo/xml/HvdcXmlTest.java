@@ -65,6 +65,12 @@ class HvdcXmlTest extends AbstractParametrizedDynamicModelXmlTest {
                             .staticId(HVDC_NAME)
                             .parameterSetId("hv")
                             .build()),
+                Arguments.of("hvdc_p_inverted_dyd.xml", HvdcLine.ConvertersMode.SIDE_1_RECTIFIER_SIDE_2_INVERTER,
+                        (Function<Network, BlackBoxModel>) n -> HvdcPBuilder.of(n, "HvdcPV")
+                            .staticId(HVDC_NAME)
+                            .parameterSetId("hv")
+                            .inverted(true)
+                            .build()),
                 Arguments.of("hvdc_vsc_dyd.xml", HvdcLine.ConvertersMode.SIDE_1_RECTIFIER_SIDE_2_INVERTER,
                         (Function<Network, BlackBoxModel>) n -> HvdcVscBuilder.of(n, "HvdcVsc")
                             .staticId(HVDC_NAME)
