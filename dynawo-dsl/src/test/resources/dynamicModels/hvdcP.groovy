@@ -11,4 +11,5 @@ package dynamicModels
 HvdcPV {
     staticId "L"
     parameterSetId "HVDC"
+    inverted true
 }

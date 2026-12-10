@@ -27,8 +27,8 @@ public class HvdcDangling extends BaseHvdc {
     private final TwoSides danglingSide;
 
     protected HvdcDangling(HvdcLine hvdc, String parameterSetId, ModelConfig modelConfig,
-                           HvdcVarNameHandler varNameHandler, TwoSides danglingSide) {
-        super(hvdc, parameterSetId, modelConfig, varNameHandler);
+                           HvdcVarNameHandler varNameHandler, TwoSides danglingSide, boolean isInverted) {
+        super(hvdc, parameterSetId, modelConfig, varNameHandler, isInverted);
         this.danglingSide = danglingSide;
     }
 
