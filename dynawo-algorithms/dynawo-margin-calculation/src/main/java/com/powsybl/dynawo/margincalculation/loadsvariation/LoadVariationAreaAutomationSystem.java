@@ -7,6 +7,7 @@
  */
 package com.powsybl.dynawo.margincalculation.loadsvariation;
 
+import com.powsybl.dynawo.ParametersAdder;
 import com.powsybl.dynawo.builders.ModelConfig;
 import com.powsybl.dynawo.models.AbstractPureDynamicBlackBoxModel;
 import com.powsybl.dynawo.models.VarConnection;
@@ -20,7 +21,6 @@ import com.powsybl.iidm.network.Load;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.BiConsumer;
-import java.util.function.Consumer;
 
 import static com.powsybl.dynawo.models.versionablevariable.GlobalVersionableVariables.INDEXED_VARIABLE_VALUE;
 import static com.powsybl.dynawo.parameters.ParameterType.*;
@@ -66,8 +66,8 @@ public class LoadVariationAreaAutomationSystem extends AbstractPureDynamicBlackB
     }
 
     @Override
-    public void createDynamicModelParameters(Consumer<ParametersSet> parametersAdder) {
-        ParametersSet paramSet = new ParametersSet(getParameterSetId());
+    public void createDynamicModelParameters(ParametersAdder parametersAdder) {
+        ParametersSet paramSet = parametersAdder.addParametersSet(getParameterSetId());
         int index = 0;
         for (LoadsVariation lv : loadsVariations) {
             LoadsProportionalScalable proportionalScalable = new LoadsProportionalScalable(lv.loads());
@@ -81,7 +81,6 @@ public class LoadVariationAreaAutomationSystem extends AbstractPureDynamicBlackB
         paramSet.addParameter("nbLoads", INT, String.valueOf(index));
         paramSet.addParameter("startTime", DOUBLE, String.valueOf(loadIncreaseStartTime));
         paramSet.addParameter("stopTime", DOUBLE, String.valueOf(loadIncreaseStopTime));
-        parametersAdder.accept(paramSet);
     }
 
     @Override

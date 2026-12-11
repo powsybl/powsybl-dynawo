@@ -8,6 +8,7 @@
 package com.powsybl.dynawo.models.events;
 
 import com.powsybl.dynawo.DynawoSimulationReports;
+import com.powsybl.dynawo.ParametersAdder;
 import com.powsybl.dynawo.builders.EventModelInfo;
 import com.powsybl.dynawo.models.VarConnection;
 import com.powsybl.dynawo.models.macroconnections.MacroConnectionsAdder;
@@ -18,7 +19,6 @@ import com.powsybl.iidm.network.Generator;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamWriter;
 import java.util.List;
-import java.util.function.Consumer;
 
 import static com.powsybl.dynawo.models.versionablevariable.GlobalVersionableVariables.VARIABLE_VALUE;
 import static com.powsybl.dynawo.parameters.ParameterType.DOUBLE;
@@ -61,16 +61,12 @@ public class EventReferenceVoltageVariation extends AbstractEvent {
     }
 
     @Override
-    public void createDynamicModelParameters(Consumer<ParametersSet> parametersAdder) {
+    public void createDynamicModelParameters(ParametersAdder parametersAdder) {
         if (isConnected) {
-            super.createDynamicModelParameters(parametersAdder);
+            ParametersSet paramSet = parametersAdder.addParametersSet(getParameterSetId());
+            paramSet.addParameter("step_Value0", DOUBLE, "0.0");
+            paramSet.addParameter("step_tStep", DOUBLE, Double.toString(getStartTime()));
+            paramSet.addParameter("step_Height", DOUBLE, Double.toString(deltaU));
         }
-    }
-
-    @Override
-    protected void createEventSpecificParameters(ParametersSet paramSet) {
-        paramSet.addParameter("step_Value0", DOUBLE, "0.0");
-        paramSet.addParameter("step_tStep", DOUBLE, Double.toString(getStartTime()));
-        paramSet.addParameter("step_Height", DOUBLE, Double.toString(deltaU));
     }
 }

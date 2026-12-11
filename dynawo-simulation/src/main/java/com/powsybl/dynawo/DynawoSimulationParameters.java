@@ -307,6 +307,10 @@ public class DynawoSimulationParameters extends AbstractExtension<DynamicSimulat
         return parametersSet;
     }
 
+    public ParametersSet getNullableModelParameters(String parameterSetId) {
+        return modelsParameters.get(parameterSetId);
+    }
+
     @JsonGetter("modelsParameters")
     public Collection<ParametersSet> getModelParameters() {
         return modelsParameters.values();

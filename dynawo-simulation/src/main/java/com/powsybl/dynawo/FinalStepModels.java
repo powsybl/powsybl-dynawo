@@ -12,12 +12,10 @@ import com.powsybl.dynawo.models.BlackBoxModel;
 import com.powsybl.dynawo.models.macroconnections.MacroConnect;
 import com.powsybl.dynawo.models.macroconnections.MacroConnectionsAdder;
 import com.powsybl.dynawo.models.macroconnections.MacroConnector;
-import com.powsybl.dynawo.parameters.ParametersSet;
 import com.powsybl.dynawo.xml.DynawoData;
 import com.powsybl.dynawo.xml.MacroStaticReference;
 
 import java.util.*;
-import java.util.function.Consumer;
 
 /**
  * @author Laurent Issertial {@literal <laurent.issertial at rte-france.com>}
@@ -30,7 +28,7 @@ public final class FinalStepModels implements DynawoData {
     private final Map<String, MacroConnector> macroConnectorsMap;
 
     public static FinalStepModels createFrom(BlackBoxModelSupplier blackBoxModelSupplier, SimulationModels simulationModels,
-                                             List<BlackBoxModel> dynamicModels, Consumer<ParametersSet> parametersAdder, ReportNode reportNode) {
+                                             List<BlackBoxModel> dynamicModels, ParametersAdder parametersAdder, ReportNode reportNode) {
         BlackBoxModelSupplier finalStepBbmSupplier = BlackBoxModelSupplier.createFrom(blackBoxModelSupplier, dynamicModels);
         Map<String, MacroStaticReference> macroStaticReferences = new LinkedHashMap<>();
         List<MacroConnect> macroConnectList = new ArrayList<>();

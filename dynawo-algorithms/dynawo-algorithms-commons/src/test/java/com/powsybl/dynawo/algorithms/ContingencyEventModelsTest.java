@@ -10,6 +10,7 @@ package com.powsybl.dynawo.algorithms;
 import com.powsybl.commons.report.ReportNode;
 import com.powsybl.contingency.Contingency;
 import com.powsybl.dynawo.BlackBoxModelSupplier;
+import com.powsybl.dynawo.DynawoSimulationParameters;
 import com.powsybl.dynawo.models.BlackBoxModel;
 import com.powsybl.dynawo.models.generators.BaseGeneratorBuilder;
 import com.powsybl.dynawo.parameters.ParametersSet;
@@ -45,7 +46,7 @@ class ContingencyEventModelsTest {
                 Contingency.battery("BATTERY"));
 
         List<ContingencyEventModels> contingencyEvents = ContingencyEventModelsFactory.createFrom(contingencies,
-                2, network, bbmSupplier, n -> false, ReportNode.NO_OP);
+                2, network, bbmSupplier, n -> false, new DynawoSimulationParameters(), ReportNode.NO_OP);
         assertThat(contingencyEvents).hasSize(3);
         assertThat(contingencyEvents.get(0).eventModels())
                 .hasSize(1)

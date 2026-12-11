@@ -10,6 +10,7 @@ package com.powsybl.dynawo.algorithms;
 import com.powsybl.commons.report.ReportNode;
 import com.powsybl.contingency.Contingency;
 import com.powsybl.dynawo.BlackBoxModelSupplier;
+import com.powsybl.dynawo.DynawoSimulationParameters;
 import com.powsybl.dynawo.algorithms.xml.ContingenciesDydXml;
 import com.powsybl.dynawo.algorithms.xml.ContingenciesParXml;
 import com.powsybl.dynawo.xml.DynawoTestUtil;
@@ -39,6 +40,7 @@ class ContingenciesXmlTest extends DynawoTestUtil {
         List<ContingencyEventModels> contingencyEvents = ContingencyEventModelsFactory.createFrom(contingencies, 10,
                 network, bbmSupplier,
                 n -> n.equalsIgnoreCase("MC_EventBusDisconnection-DefaultActionConnectionPoint"),
+                new DynawoSimulationParameters(),
                 ReportNode.NO_OP);
 
         ContingenciesDydXml.write(tmpDir, contingencyEvents);

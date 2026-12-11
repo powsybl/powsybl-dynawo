@@ -9,6 +9,7 @@ package com.powsybl.dynawo.margincalculation;
 
 import com.powsybl.commons.report.ReportNode;
 import com.powsybl.dynawo.BlackBoxModelSupplier;
+import com.powsybl.dynawo.ParametersAdder;
 import com.powsybl.dynawo.margincalculation.loadsvariation.LoadVariationAreaAutomationSystem;
 import com.powsybl.dynawo.models.BlackBoxModel;
 import com.powsybl.dynawo.models.macroconnections.MacroConnect;
@@ -18,7 +19,6 @@ import com.powsybl.dynawo.parameters.ParametersSet;
 import com.powsybl.dynawo.xml.DynawoData;
 
 import java.util.*;
-import java.util.function.Consumer;
 
 /**
  * @author Laurent Issertial {@literal <laurent.issertial at rte-france.com>}
@@ -31,7 +31,7 @@ public final class LoadVariationModels implements DynawoData {
     private final String parFileName;
 
     public static LoadVariationModels createFrom(BlackBoxModelSupplier bbmSupplier, LoadVariationAreaAutomationSystem loadVariationArea,
-                                                 Consumer<ParametersSet> parametersAdder, ParametersSet networkParameters,
+                                                 ParametersAdder parametersAdder, ParametersSet networkParameters,
                                                  String simulationParFile, ReportNode reportNode) {
         List<MacroConnect> macroConnectList = new ArrayList<>();
         Map<String, MacroConnector> macroConnectorsMap = new LinkedHashMap<>();
