@@ -7,6 +7,7 @@
  */
 package com.powsybl.dynawo.models.events;
 
+import com.powsybl.dynawo.ParametersAdder;
 import com.powsybl.dynawo.builders.EventModelInfo;
 import com.powsybl.dynawo.models.utils.ImmutableLateInit;
 import com.powsybl.dynawo.models.versionablevariable.VersionableHandler;
@@ -66,7 +67,8 @@ public abstract class AbstractDynamicLibEventDisconnection extends AbstractEvent
     }
 
     @Override
-    protected void createEventSpecificParameters(ParametersSet paramSet) {
+    public void createDynamicModelParameters(ParametersAdder parametersAdder) {
+        ParametersSet paramSet = parametersAdder.addParametersSet(getParameterSetId());
         paramSet.addParameter("event_tEvent", DOUBLE, Double.toString(getStartTime()));
         paramSet.addParameter(equipmentModelType.getValue().getParameterName(), BOOL, Boolean.toString(disconnect));
     }

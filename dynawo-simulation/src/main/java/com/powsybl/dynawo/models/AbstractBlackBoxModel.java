@@ -6,6 +6,7 @@
  */
 package com.powsybl.dynawo.models;
 
+import com.powsybl.dynawo.ParametersAdder;
 import com.powsybl.dynawo.models.macroconnections.MacroConnectAttribute;
 import com.powsybl.dynawo.parameters.ParametersSet;
 
@@ -14,7 +15,6 @@ import javax.xml.stream.XMLStreamWriter;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Consumer;
 
 import static com.powsybl.dynawo.DynawoSimulationConstants.MODELS_PARAMETERS_FILENAME;
 
@@ -50,7 +50,7 @@ public abstract class AbstractBlackBoxModel implements BlackBoxModel {
     }
 
     @Override
-    public void createDynamicModelParameters(Consumer<ParametersSet> parametersAdder) {
+    public void createDynamicModelParameters(ParametersAdder parametersAdder) {
         // method empty by default to be redefined by specific models
     }
 

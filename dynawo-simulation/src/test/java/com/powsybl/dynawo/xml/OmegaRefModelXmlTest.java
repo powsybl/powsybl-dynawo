@@ -10,6 +10,8 @@ package com.powsybl.dynawo.xml;
 import com.powsybl.dynawo.DynawoSimulationConstants;
 import com.powsybl.dynawo.models.generators.SynchronizedGeneratorBuilder;
 import com.powsybl.dynawo.models.generators.SynchronousGeneratorBuilder;
+import com.powsybl.dynawo.parameters.ParameterType;
+import com.powsybl.dynawo.parameters.ParametersSet;
 import com.powsybl.iidm.network.test.EurostagTutorialExample1Factory;
 import org.junit.jupiter.api.Test;
 import org.xml.sax.SAXException;
@@ -25,6 +27,15 @@ class OmegaRefModelXmlTest extends AbstractDynamicModelXmlTest {
     protected void setupNetwork() {
         network = EurostagTutorialExample1Factory.createWithMultipleConnectedComponents();
         network.getGenerator("GEN").setRatedS(1000);
+    }
+
+    @Override
+    protected void setupDynawoSimulationParameters() {
+        super.setupDynawoSimulationParameters();
+        ParametersSet parametersSet = new ParametersSet("FREQ_SYNC_PAR");
+        parametersSet.addParameter("omegaRefMax", ParameterType.DOUBLE, "1.1");
+        parametersSet.addParameter("omegaRefMin", ParameterType.DOUBLE, "0.9");
+        dynawoParameters.addModelParameters(parametersSet);
     }
 
     @Override

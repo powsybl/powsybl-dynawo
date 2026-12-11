@@ -19,7 +19,6 @@ import com.powsybl.dynawo.xml.DynawoData;
 import com.powsybl.dynawo.xml.MacroStaticReference;
 
 import java.util.*;
-import java.util.function.Consumer;
 
 /**
  * @author Laurent Issertial {@literal <laurent.issertial at rte-france.com>}
@@ -33,7 +32,7 @@ public final class SimulationModels implements DynawoData {
     private final Map<String, MacroConnector> macroConnectorsMap;
 
     public static SimulationModels createFrom(BlackBoxModelSupplier bbmSupplier, List<BlackBoxModel> dynamicModels, List<BlackBoxModel> eventModels,
-                                              Consumer<ParametersSet> parametersAdder, DynawoSimulationParameters dynawoParameters,
+                                              ParametersAdder parametersAdder, DynawoSimulationParameters dynawoParameters,
                                               ReportNode reportNode) {
 
         List<MacroConnect> macroConnectList = new ArrayList<>();

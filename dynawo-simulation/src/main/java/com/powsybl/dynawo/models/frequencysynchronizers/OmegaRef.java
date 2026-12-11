@@ -8,6 +8,7 @@ package com.powsybl.dynawo.models.frequencysynchronizers;
 
 import com.powsybl.commons.PowsyblException;
 import com.powsybl.dynawo.DynawoSimulationParameters;
+import com.powsybl.dynawo.ParametersAdder;
 import com.powsybl.dynawo.builders.ModelConfig;
 import com.powsybl.dynawo.models.VarConnection;
 import com.powsybl.dynawo.models.buses.BusOfFrequencySynchronizedModel;
@@ -18,7 +19,6 @@ import com.powsybl.dynawo.models.versionablevariable.VersionableHandler;
 import com.powsybl.dynawo.parameters.ParametersSet;
 
 import java.util.List;
-import java.util.function.Consumer;
 
 import static com.powsybl.dynawo.models.versionablevariable.GlobalVersionableVariables.INDEXED_VARIABLE;
 import static com.powsybl.dynawo.parameters.ParameterType.DOUBLE;
@@ -37,6 +37,8 @@ import static com.powsybl.dynawo.parameters.ParameterType.INT;
 public class OmegaRef extends AbstractFrequencySynchronizer {
 
     private static final ModelConfig MODEL_CONFIG = new ModelConfig("DYNModelOmegaRef");
+    private static final String MAX_PARAMETER = "omegaRefMax";
+    private static final String MIN_PARAMETER = "omegaRefMin";
 
     private final DynawoSimulationParameters dynawoParameters;
 
@@ -47,8 +49,8 @@ public class OmegaRef extends AbstractFrequencySynchronizer {
     }
 
     @Override
-    public void createDynamicModelParameters(Consumer<ParametersSet> parametersAdder) {
-        ParametersSet paramSet = new ParametersSet(getParameterSetId());
+    public void createDynamicModelParameters(ParametersAdder parametersAdder) {
+        ParametersSet paramSet = parametersAdder.addParametersSet(getParameterSetId(), MAX_PARAMETER, MIN_PARAMETER);
         // The dynamic models are declared in the DYD following the order of dynamic models' supplier.
         // The OmegaRef parameters index the weight of each generator according to that declaration order.
         int index = 0;
@@ -57,7 +59,6 @@ public class OmegaRef extends AbstractFrequencySynchronizer {
             index++;
         }
         paramSet.addParameter("nbGen", INT, Long.toString(synchronizedEquipments.size()));
-        parametersAdder.accept(paramSet);
     }
 
     private List<VarConnection> getVarConnectionsWith(FrequencySynchronizedModel connected) {

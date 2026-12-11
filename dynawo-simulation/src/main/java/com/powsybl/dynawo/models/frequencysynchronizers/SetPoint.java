@@ -8,13 +8,13 @@
 package com.powsybl.dynawo.models.frequencysynchronizers;
 
 import com.powsybl.commons.PowsyblException;
+import com.powsybl.dynawo.ParametersAdder;
 import com.powsybl.dynawo.builders.ModelConfig;
 import com.powsybl.dynawo.models.VarConnection;
 import com.powsybl.dynawo.models.macroconnections.MacroConnectionsAdder;
 import com.powsybl.dynawo.parameters.ParametersSet;
 
 import java.util.List;
-import java.util.function.Consumer;
 
 import static com.powsybl.dynawo.parameters.ParameterType.DOUBLE;
 
@@ -32,10 +32,9 @@ public class SetPoint extends AbstractFrequencySynchronizer {
     }
 
     @Override
-    public void createDynamicModelParameters(Consumer<ParametersSet> parametersAdder) {
-        ParametersSet paramSet = new ParametersSet(getParameterSetId());
+    public void createDynamicModelParameters(ParametersAdder parametersAdder) {
+        ParametersSet paramSet = parametersAdder.addParametersSet(getParameterSetId());
         paramSet.addParameter("setPoint_Value0", DOUBLE, Double.toString(1));
-        parametersAdder.accept(paramSet);
     }
 
     private List<VarConnection> getVarConnectionsWith(FrequencySynchronizedModel connected) {

@@ -12,6 +12,8 @@ import com.powsybl.contingency.Contingency;
 import com.powsybl.contingency.ContingencyElement;
 import com.powsybl.contingency.SidedContingencyElement;
 import com.powsybl.dynawo.BlackBoxModelSupplier;
+import com.powsybl.dynawo.DynawoSimulationParameters;
+import com.powsybl.dynawo.ParametersAdder;
 import com.powsybl.dynawo.models.BlackBoxModel;
 import com.powsybl.dynawo.models.events.ContextDependentEvent;
 import com.powsybl.dynawo.models.events.EventDisconnectionBuilder;
@@ -42,9 +44,10 @@ public final class ContingencyEventModelsFactory {
                                                           Network network,
                                                           BlackBoxModelSupplier bbmSupplier,
                                                           Predicate<String> hasMacroConnector,
+                                                          DynawoSimulationParameters dynawoParameters,
                                                           ReportNode reportNode) {
         return contingencies.stream()
-                .map(c -> createFrom(c, contingenciesStartTime, network, bbmSupplier, hasMacroConnector, reportNode))
+                .map(c -> createFrom(c, contingenciesStartTime, network, bbmSupplier, hasMacroConnector, dynawoParameters, reportNode))
                 .filter(Objects::nonNull)
                 .toList();
     }
@@ -53,6 +56,7 @@ public final class ContingencyEventModelsFactory {
                                                     Network network,
                                                     BlackBoxModelSupplier bbmSupplier,
                                                     Predicate<String> hasMacroConnector,
+                                                    DynawoSimulationParameters dynawoParameters,
                                                     ReportNode reportNode) {
         List<BlackBoxModel> eventModels = createContingencyEventModelList(contingency, contingenciesStartTime, network, bbmSupplier, reportNode);
         if (eventModels.isEmpty()) {
@@ -61,6 +65,7 @@ public final class ContingencyEventModelsFactory {
         Map<String, MacroConnector> macroConnectorsMap = new HashMap<>();
         List<MacroConnect> macroConnectList = new ArrayList<>();
         List<ParametersSet> eventParameters = new ArrayList<>(eventModels.size());
+        ParametersAdder parametersAdder = new ParametersAdder(dynawoParameters, eventParameters::add);
         // Set Contingencies connections and parameters
         MacroConnectionsAdder macroConnectionsAdder = new MacroConnectionsAdder(bbmSupplier, macroConnectList::add,
                 (n, f) -> {
@@ -71,7 +76,7 @@ public final class ContingencyEventModelsFactory {
                 reportNode);
         eventModels.forEach(em -> {
             em.createMacroConnections(macroConnectionsAdder);
-            em.createDynamicModelParameters(eventParameters::add);
+            em.createDynamicModelParameters(parametersAdder);
         });
         return new ContingencyEventModels(contingency, eventModels, macroConnectorsMap, macroConnectList, eventParameters);
     }

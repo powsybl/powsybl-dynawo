@@ -6,6 +6,7 @@
  */
 package com.powsybl.dynawo.models;
 
+import com.powsybl.dynawo.ParametersAdder;
 import com.powsybl.dynawo.builders.VersionInterval;
 import com.powsybl.dynawo.models.macroconnections.MacroConnectAttribute;
 import com.powsybl.dynawo.models.macroconnections.MacroConnectionsAdder;
@@ -16,7 +17,6 @@ import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamWriter;
 import java.util.List;
 import java.util.Set;
-import java.util.function.Consumer;
 
 /**
  * @author Florian Dupuy {@literal <florian.dupuy at rte-france.com>}
@@ -43,7 +43,7 @@ public interface BlackBoxModel extends Model {
 
     void write(XMLStreamWriter writer, String parFileName) throws XMLStreamException;
 
-    void createDynamicModelParameters(Consumer<ParametersSet> parametersAdder);
+    void createDynamicModelParameters(ParametersAdder parametersAdder);
 
     void updateDynamicModelParameters(ParameterUpdater parameterUpdater);
 

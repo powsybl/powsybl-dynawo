@@ -6,6 +6,7 @@
  */
 package com.powsybl.dynawo.models.events;
 
+import com.powsybl.dynawo.ParametersAdder;
 import com.powsybl.dynawo.builders.EventModelInfo;
 import com.powsybl.dynawo.models.VarConnection;
 import com.powsybl.dynawo.models.automationsystems.BranchModel;
@@ -44,7 +45,8 @@ public class EventBranchDisconnection extends AbstractEvent {
     }
 
     @Override
-    protected void createEventSpecificParameters(ParametersSet paramSet) {
+    public void createDynamicModelParameters(ParametersAdder parametersAdder) {
+        ParametersSet paramSet = parametersAdder.addParametersSet(getParameterSetId());
         paramSet.addParameter("event_tEvent", DOUBLE, Double.toString(getStartTime()));
         paramSet.addParameter("event_disconnectOrigin", BOOL, Boolean.toString(disconnectSide == null || TwoSides.ONE == disconnectSide));
         paramSet.addParameter("event_disconnectExtremity", BOOL, Boolean.toString(disconnectSide == null || TwoSides.TWO == disconnectSide));

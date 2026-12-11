@@ -8,6 +8,7 @@
 package com.powsybl.dynawo.models.events;
 
 import com.powsybl.dynawo.DynawoSimulationReports;
+import com.powsybl.dynawo.ParametersAdder;
 import com.powsybl.dynawo.builders.EventModelInfo;
 import com.powsybl.dynawo.models.VarConnection;
 import com.powsybl.dynawo.models.buses.ActionConnectionPoint;
@@ -21,7 +22,6 @@ import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamWriter;
 import java.util.Collections;
 import java.util.List;
-import java.util.function.Consumer;
 
 import static com.powsybl.dynawo.models.versionablevariable.GlobalVersionableVariables.VARIABLE_VALUE;
 import static com.powsybl.dynawo.parameters.ParameterType.BOOL;
@@ -61,16 +61,12 @@ public class EventBusDisconnection extends AbstractEvent implements ContextDepen
     }
 
     @Override
-    public void createDynamicModelParameters(Consumer<ParametersSet> parametersAdder) {
+    public void createDynamicModelParameters(ParametersAdder parametersAdder) {
         if (hasDefaultModel) {
-            super.createDynamicModelParameters(parametersAdder);
+            ParametersSet paramSet = parametersAdder.addParametersSet(getParameterSetId());
+            paramSet.addParameter("event_tEvent", DOUBLE, Double.toString(getStartTime()));
+            paramSet.addParameter("event_open", BOOL, Boolean.toString(disconnect));
         }
-    }
-
-    @Override
-    protected void createEventSpecificParameters(ParametersSet paramSet) {
-        paramSet.addParameter("event_tEvent", DOUBLE, Double.toString(getStartTime()));
-        paramSet.addParameter("event_open", BOOL, Boolean.toString(disconnect));
     }
 
     @Override
