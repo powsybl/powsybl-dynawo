@@ -8,8 +8,8 @@
 package com.powsybl.dynawo.commons.loadmerge;
 
 import com.powsybl.commons.PowsyblException;
+import com.powsybl.dynawo.commons.NetworkCopyUtils;
 import com.powsybl.iidm.network.*;
-import com.powsybl.iidm.serde.NetworkSerDe;
 
 import java.util.EnumMap;
 import java.util.List;
@@ -30,7 +30,7 @@ public final class LoadsMerger {
     }
 
     public static Network mergeLoads(Network network, boolean inplace) throws PowsyblException {
-        Network mergedLoadsNetwork = inplace ? network : NetworkSerDe.copy(network);
+        Network mergedLoadsNetwork = inplace ? network : NetworkCopyUtils.copy(network);
         mergedLoadsNetwork.getVoltageLevelStream().forEach(LoadsMerger::mergeLoadsInVoltageLevel);
         return mergedLoadsNetwork;
     }
