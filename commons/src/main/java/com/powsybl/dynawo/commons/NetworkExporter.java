@@ -12,7 +12,6 @@ import com.powsybl.dynawo.commons.loadmerge.LoadsMerger;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.serde.AbstractTreeDataExporter;
 import com.powsybl.iidm.serde.IidmVersion;
-import com.powsybl.iidm.serde.NetworkSerDe;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -42,7 +41,7 @@ public final class NetworkExporter {
         Objects.requireNonNull(file);
         List<Consumer<Network>> networkModifiers = CONFIGURATION_HANDLER.getNetworkModifiers();
         boolean hasNetworkModificators = !networkModifiers.isEmpty();
-        Network dynawoInput = isMergeLoads || hasNetworkModificators ? NetworkSerDe.copy(network) : network;
+        Network dynawoInput = isMergeLoads || hasNetworkModificators ? NetworkCopyUtils.copy(network) : network;
         if (isMergeLoads) {
             LoadsMerger.mergeLoads(dynawoInput, true);
         }
