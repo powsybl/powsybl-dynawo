@@ -37,7 +37,7 @@ Four-winding synchronous generator with governor GOVSteam1 regulation and voltag
 (⚠️ Named `GeneratorSynchronousFourWindingsGovSteam1ExcIEEEST4B` in Dynawo 1.6.0 and below)
 
 - `GeneratorSynchronousFourWindingsGovSteam1St4bPss2b`: 
-Four-winding synchronous generator with governor GOVSteam1 regulation and voltage regulator ST4B (IEEE) and power system stabilizer PSS2B (IEEE).
+Four-winding synchronous generator with governor GOVSteam1 regulation, voltage regulator ST4B (IEEE) and power system stabilizer PSS2B (IEEE).
 (⚠️ Named `GeneratorSynchronousFourWindingsGovSteam1ExcIEEEST4BPssIEEE2B` in Dynawo 1.6.0 and below)
 
 - `GeneratorSynchronousFourWindingsGovSteamEuSt4b`: 
@@ -56,19 +56,19 @@ Four-winding synchronous generator with governor IEEEG1 regulation and voltage r
 Four-winding synchronous generator with governor IEEEG1 regulation and voltage regulator IEEX2A.
 
 - `GeneratorSynchronousFourWindingsPmConstAc6aPss3b`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator AC6A (IEEE) and power system stabilizer PSS3B (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator AC6A (IEEE) and power system stabilizer PSS3B (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstAc7bPss3b`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator AC7B (IEEE) and power system stabilizer PSS3B (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator AC7B (IEEE) and power system stabilizer PSS3B (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstAc7cPss2c`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator AC7C (IEEE) and power system stabilizer PSS2C (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator AC7C (IEEE) and power system stabilizer PSS2C (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstAc8b`: 
 Four-winding synchronous generator with constant mechanical power and voltage regulator AC8B (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstAc8bPss3b`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator AC8B (IEEE) and power system stabilizer PSS3B (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator AC8B (IEEE) and power system stabilizer PSS3B (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstDc1a`: 
 Four-winding synchronous generator with constant mechanical power and voltage regulator DC1A (IEEE).
@@ -77,49 +77,49 @@ Four-winding synchronous generator with constant mechanical power and voltage re
 Four-winding synchronous generator with constant mechanical power and voltage regulator IEEX2A (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstSt5bPss2b`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator ST5B (IEEE) and power system stabilizer PSS2B (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator ST5B (IEEE) and power system stabilizer PSS2B (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstSt5cPss2bScl1c`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator ST5B (IEEE) and power system stabilizer PSS2B (IEEE) and stator current limiter SCL1C (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator ST5B (IEEE), power system stabilizer PSS2B (IEEE) and stator current limiter SCL1C (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstSt5cPss2bScl2c`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator ST5C (IEEE) and power system stabilizer PSS2B (IEEE) and stator current limiter SCL2C (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator ST5C (IEEE), power system stabilizer PSS2B (IEEE) and stator current limiter SCL2C (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstSt6bPss3b`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator ST6B (IEEE) and power system stabilizer PSS3B (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator ST6B (IEEE) and power system stabilizer PSS3B (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstSt6cPss6c`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator ST6C (IEEE) and power system stabilizer PSS6C (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator ST6C (IEEE) and power system stabilizer PSS6C (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstSt6cPss6cOel2c`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator ST6C (IEEE) and power system stabilizer PSS6C (IEEE) and over excitation limiter OEL2C (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator ST6C (IEEE), power system stabilizer PSS6C (IEEE) and over excitation limiter OEL2C (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstSt6cPss6cOel3c`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator ST6C (IEEE) and power system stabilizer PSS6C (IEEE) and over excitation limiter OEL3C (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator ST6C (IEEE), power system stabilizer PSS6C (IEEE) and over excitation limiter OEL3C (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstSt6cPss6cOel4c`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator ST6C (IEEE) and power system stabilizer PSS6C (IEEE) and over excitation limiter OEL4C (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator ST6C (IEEE), power system stabilizer PSS6C (IEEE) and over excitation limiter OEL4C (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstSt6cPss6cOel5c`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator ST6C (IEEE) and power system stabilizer PSS6C (IEEE) and over excitation limiter OEL5C (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator ST6C (IEEE), power system stabilizer PSS6C (IEEE) and over excitation limiter OEL5C (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstSt7bPss2a`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator ST7B (IEEE) and power system stabilizer PSS2A (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator ST7B (IEEE) and power system stabilizer PSS2A (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstSt7bPss2aUel1`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator ST7B (IEEE) and power system stabilizer PSS2A (IEEE) and under excitation limiter UEL1 (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator ST7B (IEEE), power system stabilizer PSS2A (IEEE) and under excitation limiter UEL1 (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstSt7bPss2aUel2c`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator ST7B (IEEE) and power system stabilizer PSS2A (IEEE) and under excitation limiter UEL2C (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator ST7B (IEEE), power system stabilizer PSS2A (IEEE) and under excitation limiter UEL2C (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstSt9cPss2c`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator ST9C (IEEE) and power system stabilizer PSS2C (IEEE).
+Four-winding synchronous generator with constant mechanical power, voltage regulator ST9C (IEEE) and power system stabilizer PSS2C (IEEE).
 
 - `GeneratorSynchronousFourWindingsPmConstVRNordic`: 
 Four-winding synchronous generator with constant mechanical power and voltage regulator VRNordic (for Nordic 32-bus test system).
 
 - `GeneratorSynchronousFourWindingsPmConstVRNordicTfo`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator VRNordic (for Nordic 32-bus test system) and generator transformer.
+Four-winding synchronous generator with constant mechanical power, voltage regulator VRNordic (for Nordic 32-bus test system) and generator transformer.
 
 - `GeneratorSynchronousFourWindingsProportionalRegulations` ([_controllable_](base-additional-models.md#library-properties)): 
 Four-winding synchronous generator with simplified proportional control for governor and simplified proportional control for voltage regulator.
@@ -131,7 +131,7 @@ Four-winding synchronous generator with governor TGOV1 (IEC) and voltage regulat
 Four-winding synchronous generator with governor TGOV1 (IEC) and voltage regulator SEXS.
 
 - `GeneratorSynchronousFourWindingsTGov1SexsPss2a`: 
-Four-winding synchronous generator with governor TGOV1 (IEC) and voltage regulator SEXS and power system stabilizer PSS2A (IEEE).
+Four-winding synchronous generator with governor TGOV1 (IEC), voltage regulator SEXS and power system stabilizer PSS2A (IEEE).
 (⚠️ Named `GeneratorSynchronousFourWindingsTGov1SexsPss2A` in Dynawo 1.6.0 and below)
 
 - `GeneratorSynchronousFourWindingsTGov3IEEX2A`: 
@@ -141,7 +141,7 @@ Four-winding synchronous generator with governor TGOV1 (IEC) and voltage regulat
 Four-winding synchronous generator with constant mechanical power and voltage regulator VRKundur (Kundur).
 
 - `GeneratorSynchronousFourWindingsVRKundurPssKundur`: 
-Four-winding synchronous generator with constant mechanical power and voltage regulator VRKundur (Kundur) and power system stabilizer VRKundur (Kundur).
+Four-winding synchronous generator with constant mechanical power, voltage regulator VRKundur (Kundur) and power system stabilizer VRKundur (Kundur).
 
 - `GeneratorSynchronousProportionalRegulationsInternalParameters` ([_controllable_](base-additional-models.md#library-properties)): 
 Synchronous generator, initialized with internal parameters with proportional control for governor and proportional control for voltage regulator.
@@ -156,7 +156,7 @@ Three-winding synchronous generator with governor GovHydro4 (IEC) and voltage re
 Three-winding synchronous generator with governor GoverNordic and voltage regulator VRNordic (for Nordic 32-bus test system).
 
 - `GeneratorSynchronousThreeWindingsGoverNordicVRNordicTfo`:
-Three-winding synchronous generator with governor GoverNordic and voltage regulator VRNordic (for Nordic 32-bus test system) and generator transformer.
+Three-winding synchronous generator with governor GoverNordic, voltage regulator VRNordic (for Nordic 32-bus test system) and generator transformer.
 
 - `GeneratorSynchronousThreeWindingsGoverPropVRPropInt` ([_controllable_](base-additional-models.md#library-properties)): 
 Three-winding synchronous generator with simplified proportional control for governor and simplified proportional integral (PI) control for voltage regulator.
@@ -168,7 +168,7 @@ Three-winding synchronous generator with governor HYGOV and Brown Boveri Static 
 Three-winding synchronous generator with governor HYGOV and exciter SCRX (IEC).
 
 - `GeneratorSynchronousThreeWindingsHyGovScrxTfo`:
-Three-winding synchronous generator with governor HYGOV and exciter SCRX (IEC) and generator transformer.
+Three-winding synchronous generator with governor HYGOV, exciter SCRX (IEC) and generator transformer.
 
 - `GeneratorSynchronousThreeWindingsIEEEG2BbSex1`:
 Three-winding synchronous generator with governor IEEEG2 and Brown Boveri Static Exciter BBSEX1 (IEC).
@@ -177,33 +177,33 @@ Three-winding synchronous generator with governor IEEEG2 and Brown Boveri Static
 Three-winding synchronous generator with governor IEEEG1 and exciter IEEET1.
 
 - `GeneratorSynchronousThreeWindingsIeeeG1IeeeT1Tfo`:
-Three-winding synchronous generator with governor IEEEG1 and exciter IEEET1 and generator transformer.
+Three-winding synchronous generator with governor IEEEG1, exciter IEEET1 and generator transformer.
 
 - `GeneratorSynchronousThreeWindingsIeeeG1Scrx`:
 Three-winding synchronous generator with governor IEEEG1 and exciter SCRX (IEC).
 
 - `GeneratorSynchronousThreeWindingsIeeeG1ScrxTfo`:
-Three-winding synchronous generator with governor IEEEG1 and exciter SCRX (IEC) and generator transformer.
+Three-winding synchronous generator with governor IEEEG1, exciter SCRX (IEC) and generator transformer.
 
 - `GeneratorSynchronousThreeWindingsPmConstExAc1`:
 Three-winding synchronous generator with constant mechanical power and exciter EXAC1 (IEEE).
 (⚠️ Named `GeneratorSynchronousThreeWindingsPmConstExcIeeeAc1a` in Dynawo 1.6.0)
 
 - `GeneratorSynchronousThreeWindingsPmConstExAc1Tfo`:
-Three-winding synchronous generator with constant mechanical power and exciter EXAC1 (IEEE) and generator transformer.
+Three-winding synchronous generator with constant mechanical power, exciter EXAC1 (IEEE) and generator transformer.
 (⚠️ Named `GeneratorSynchronousThreeWindingsPmConstExcIeeeAc1aTfo` in Dynawo 1.6.0)
 
 - `GeneratorSynchronousThreeWindingsPmConstScrx`:
 Three-winding synchronous generator with constant mechanical power and exciter SCRX (IEC).
 
 - `GeneratorSynchronousThreeWindingsPmConstScrxTfo`:
-Three-winding synchronous generator with constant mechanical power and exciter SCRX (IEC) and generator transformer.
+Three-winding synchronous generator with constant mechanical power, exciter SCRX (IEC) and generator transformer.
 
 - `GeneratorSynchronousThreeWindingsPmConstVRNordic`:
 Three-winding synchronous generator with constant mechanical power and voltage regulator VRNordic (for Nordic 32-bus test system).
 
 - `GeneratorSynchronousThreeWindingsPmConstVRNordicTfo`:
-Three-winding synchronous generator with constant mechanical power and voltage regulator VRNordic (for Nordic 32-bus test system) and generator transformer.
+Three-winding synchronous generator with constant mechanical power, voltage regulator VRNordic (for Nordic 32-bus test system) and generator transformer.
 
 - `GeneratorSynchronousThreeWindingsProportionalRegulations` ([_controllable_](base-additional-models.md#library-properties)): 
 Three-winding synchronous generator with simplified proportional control for governor and simplified proportional control for voltage regulator.
@@ -377,13 +377,13 @@ HVDC link with a proportional reactive power control and a PQ diagram. terminal1
 HVDC link with a proportional reactive power control and a PQ diagram. Each terminal can inject a fixed reactive power or use the proportional control, depending on the user's choice.
 
 - `HvdcPQPropDiagramPQEmulation`:
-HVDC link with AC Emulation control for active power and a proportional reactive power control and a PQ diagram. Each terminal can inject a fixed reactive power or use the proportional control, depending on the user's choice.
+HVDC link with AC Emulation control for active power, a proportional reactive power control and a PQ diagram. Each terminal can inject a fixed reactive power or use the proportional control, depending on the user's choice.
 
 - `HvdcPQPropDiagramPQEmulationSet`:
-HVDC link with AC Emulation control for active power (initialization with PRefSet0Pu set by user) and a proportional reactive power control and a PQ diagram. Each terminal can inject a fixed reactive power or use the proportional control, depending on the user's choice.
+HVDC link with AC Emulation control for active power (initialization with PRefSet0Pu set by user), a proportional reactive power control and a PQ diagram. Each terminal can inject a fixed reactive power or use the proportional control, depending on the user's choice.
 
 - `HvdcPQPropDiagramPQEmulationVariableK`:
-HVDC link with AC Emulation control for active power (initialization with a variable KACEmulation) and a proportional reactive power control and a PQ diagram. Each terminal can inject a fixed reactive power or use the proportional control, depending on the user's choice.
+HVDC link with AC Emulation control for active power (initialization with a variable KACEmulation), a proportional reactive power control and a PQ diagram. Each terminal can inject a fixed reactive power or use the proportional control, depending on the user's choice.
 
 - `HvdcPQPropEmulation`:
 HVDC link with AC Emulation control for active power and a proportional reactive power control. Each terminal can inject a fixed reactive power or use the proportional control, depending on the user's choice.
