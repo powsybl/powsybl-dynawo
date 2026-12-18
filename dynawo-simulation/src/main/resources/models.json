@@ -370,6 +370,21 @@
         "properties": [
           "TRANSFORMER"
         ]
+      },
+      {
+        "lib": "GeneratorSynchronousFourWindingsGovSteamEuAc1cPss1aOmega",
+        "doc": "Four-winding synchronous generator with IEEE governor GOVSteamEU, voltage regulator AC1C and power system stabilizer PSS1APOmega.",
+        "minVersion": "1.8.0"
+      },
+      {
+        "lib": "GeneratorSynchronousFourWindingsGovSteamEuAc1cPss1aPGen",
+        "doc": "Four-winding synchronous generator with IEEE governor GOVSteamEU, voltage regulator AC1C and power system stabilizer PSS1APGen.",
+        "minVersion": "1.8.0"
+      },
+      {
+        "lib": "GeneratorSynchronousFourWindingsGovSteamEuSt7b",
+        "doc": "Four-winding synchronous generator with IEEE governor GOVSteamEU and voltage regulator ST7B.",
+        "minVersion": "1.8.0"
       }
     ]
   },
