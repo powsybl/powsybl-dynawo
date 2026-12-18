@@ -385,6 +385,11 @@
         "lib": "GeneratorSynchronousFourWindingsGovSteamEuSt7b",
         "doc": "Four-winding synchronous generator with IEEE governor GOVSteamEU and voltage regulator ST7B.",
         "minVersion": "1.8.0"
+      },
+      {
+        "lib": "GeneratorSynchronousThreeWindingsDTRI8",
+        "doc": "Three-winding synchronous generator with simplified governor and voltage regulator for RTE DTR I8.",
+        "minVersion": "1.8.0"
       }
     ]
   },
